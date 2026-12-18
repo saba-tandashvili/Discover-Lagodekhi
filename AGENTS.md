@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep the app on TanStack Start with shared navigation in `src/routes/__root.tsx`; every visitor-facing section has its own route so it can be linked and indexed.
+- Keep verified bilingual destination content in `src/lib/content.ts`; reusable language state lives in `src/lib/i18n.tsx` and route calculations in `src/lib/route-plan.ts`.
+- Store public imagery as Lovable CDN `.asset.json` pointers under `src/assets/images/`; preserve author and licence links on the sources route.
