@@ -15,10 +15,10 @@ export interface Place {
   imageAlt: Localized;
   credit: string;
   creditUrl: string;
-  distanceKm: number;
-  visitHours: number;
+  distanceKm: number | null;
+  visitHours: number | null;
   days?: number;
-  difficulty: Difficulty;
+  difficulty: Difficulty | null;
   duration: Localized;
   location: Localized;
   season: Localized;
@@ -27,6 +27,8 @@ export interface Place {
   tips: Localized[];
   mapUrl: string;
   sourceUrl: string;
+  settlement?: Localized;
+  historyStages?: { period: Localized; text: Localized }[];
 }
 
 const images = {
@@ -48,15 +50,15 @@ export const places: Place[] = [
     name: { ka: "ნინოსხევის ჩანჩქერი", en: "Ninoskhevi Waterfall" },
     eyebrow: { ka: "დიდი ჩანჩქერი • 40 მ", en: "The Great Waterfall • 40 m" },
     summary: {
-      ka: "ვიწრო ბილიკი მდინარის ხმას, გრანიტის ბლოკებსა და რელიქტურ მცენარეებს შორის 40-მეტრიან ჩანჩქერამდე მიგიყვანს.",
+      ka: "40-მეტრიანი ჩანჩქერი ნინოსხევის ხეობაში. ბილიკი გურგენიანის საინფორმაციო ცენტრიდან იწყება.",
       en: "A narrow riverside path leads past giant stones and relict plants to a striking 40-metre waterfall.",
     },
     description: {
-      ka: "ნინოსხევის ბილიკი გურგენიანის საინფორმაციო ცენტრიდან იწყება და მდინარე ნინოსხევის ხეობას მიჰყვება. გზად შეგხვდებათ პატარა ჩანჩქერები, ტყის გრიალის მოსმენა და ცივი ჰაერი — დასტური, რომ მიზანი უკვე ახლოსაა.",
+      ka: "ბილიკი გურგენიანის საინფორმაციო ცენტრიდან მდინარე ნინოსხევის ხეობას მიჰყვება. მარშრუტზე მცირე ჩანჩქერები და ფართოფოთლოვანი ტყეა.",
       en: "The Ninoskhevi trail begins at the Gurgeniani Information Centre and follows the river gorge. Small cascades, forest sounds and cool air accompany you towards the Great Waterfall.",
     },
     story: {
-      ka: "ხეობა რელიქტური ფლორით გამოირჩევა. ოფიციალური ბილიკის აღწერა ლაგოდეხის გვირილას, ლაგოდეხის თოვის ბაღახენასა და სხვა იშვიათ მცენარეებს ახსენებს. ჩანჩქერის სიმაღლე დაახლოებით 40 მეტრია.",
+      ka: "ხეობა რელიქტური ფლორით გამოირჩევა. ოფიციალური ბილიკის აღწერა ლაგოდეხის იშვიათ მცენარეებს ახსენებს. ჩანჩქერის სიმაღლე დაახლოებით 40 მეტრია.",
       en: "The gorge is known for relict flora. The official trail description names Lagodekhi gentian, Lagodekhi snowdrop and other rare plants. The waterfall drops approximately 40 metres.",
     },
     category: "nature",
@@ -84,7 +86,7 @@ export const places: Place[] = [
     ],
     tips: [
       {
-        ka: "აიღეთ საწონარი, სასმელი წყალი და არასლისლი ფეხსაცმელი.",
+        ka: "წაიღეთ საკვები და სასმელი წყალი. ჩაიცვით სალაშქრო ფეხსაცმელი, რომელსაც მოცურების საწინააღმდეგო ძირი აქვს.",
         en: "Carry food, drinking water and wear non-slip footwear.",
       },
       {
@@ -101,7 +103,7 @@ export const places: Place[] = [
     name: { ka: "როჭოს ჩანჩქერი", en: "Rocho Waterfall" },
     eyebrow: { ka: "შრომისხევის ხეობა • 6 მ", en: "Shromiskhevi gorge • 6 m" },
     summary: {
-      ka: "შრომის ხეობის ტყიანი ბილიკი მდინარის ჯვარედინს, მხატვრულ კლდეებსა და მცირე, მაგრამ ძლიერ ჩანჩქერს აერთიანებს.",
+      ka: "6-მეტრიანი ჩანჩქერი შრომისხევის ხეობაში. მარშრუტი ვიზიტორთა ცენტრიდან იწყება.",
       en: "A forest walk through the Shroma valley combines a river crossing, mossy rocks and a compact, powerful cascade.",
     },
     description: {
@@ -109,7 +111,7 @@ export const places: Place[] = [
       en: "The trail leaves the visitor centre towards Shromiskhevi. Hornbeam stands give way to mixed beech forest as the path follows the river and the slope of Ninigori mountain.",
     },
     story: {
-      ka: "როჭოს ჩანჩქერი, რომელსაც შავი ზვიგენის ჩანჩქერიც უწოდებენ, დაახლოებით 6 მეტრის სიმაღლისაა. მისი მიმართულებით საფეხმავლო და საცხენოსნო ტურებიც იმართება.",
+      ka: "როჭოს ჩანჩქერის სიმაღლე დაახლოებით 6 მეტრია. მარშრუტზე საფეხმავლო და საცხენოსნო გადაადგილებაა შესაძლებელი.",
       en: "Rocho Waterfall, also called Black Grouse Waterfall, is around six metres high. Both hiking and horse-riding tours are offered in this direction.",
     },
     category: "nature",
@@ -202,7 +204,7 @@ export const places: Place[] = [
       en: "A three-day journey from forest to subalpine and alpine meadows, ending at a glacial lake beneath the Caucasus ridge.",
     },
     description: {
-      ka: "ეს არის ლაგოდეხის ყველაზე მასშტაბური ტურისტული გამოცდილება. გზა დაცული ტერიტორიების ადმინისტრაციიდან იწყება, მეტეოს თავშესაფარს გადის და მეორე დღეს ალპურ სამყაროში ადის.",
+      ka: "სამდღიანი მარშრუტი დაცული ტერიტორიების ადმინისტრაციიდან იწყება. ბილიკი მეტეოს თავშესაფარს გაივლის და სუბალპურ და ალპურ ზონებში გრძელდება.",
       en: "This is Lagodekhi’s most expansive trekking experience. The route begins at the protected areas administration, passes the Meteo shelter and enters the alpine zone on day two.",
     },
     story: {
@@ -247,14 +249,14 @@ export const places: Place[] = [
   },
   {
     slug: "local-history-museum",
-    name: { ka: "ლაგოდეხის საკრაევდმცოდნეო მუზეუმი", en: "Lagodekhi Local History Museum" },
+    name: { ka: "ლაგოდეხის მხარეთმცოდნეობის მუზეუმი", en: "Lagodekhi Local History Museum" },
     eyebrow: { ka: "არქეოლოგია • ეთნოგრაფია", en: "Archaeology • ethnography" },
     summary: {
       ka: "ჰერეთის არქეოლოგიური აღმოჩენები, ნუმიზმატიკა, ეთნოგრაფიული და ფოტომასალა ქალაქის ცენტრში.",
       en: "Archaeological finds from Hereti alongside coins, ethnographic objects and photographs in central Lagodekhi.",
     },
     description: {
-      ka: "მუზეუმი 1975 წელს დაარსდა. მის კოლექციებში ქანდაკი, ბრინჯაოსა და თიხის ნაწარმი, ყელსახვევები, შრომის იარაღები და ნუმიზმატიკური მასალაა წარმოდგენილი.",
+      ka: "მუზეუმი 1975 წელს დაარსდა. მის კოლექციებში ქვის, ბრინჯაოსა და თიხის ნივთები, სამკაულები, შრომის იარაღები და მონეტებია წარმოდგენილი.",
       en: "Founded in 1975, the museum presents stone, bronze and clay objects, necklaces, tools and numismatic material from Lagodekhi and its surroundings.",
     },
     story: {
@@ -299,7 +301,7 @@ export const places: Place[] = [
     name: { ka: "ბუნების საგანმანათლებლო ბილიკი", en: "Nature Interpretation Path" },
     eyebrow: { ka: "ოჯახური • 600 მ", en: "Family-friendly • 600 m" },
     summary: {
-      ka: "მოკლე საგანმანათლებლო სიარული ვიზიტორთა ცენტრის ეზოში — პატარა მკვლევარებისთვის და ნაკრძალთან პირველი შეხვედრისთვის.",
+      ka: "600-მეტრიანი საგანმანათლებლო ბილიკი ვიზიტორთა ცენტრის ეზოში.",
       en: "A short educational walk in the visitor centre grounds, designed for young explorers and a first encounter with the reserve.",
     },
     description: {
@@ -332,7 +334,7 @@ export const places: Place[] = [
     ],
     tips: [
       {
-        ka: "შესანიშნავი პირველი გაჩერებაა ბილიკების დაგეგმვამდე.",
+        ka: "ბილიკების დაგეგმვამდე ეწვიეთ ვიზიტორთა ცენტრს.",
         en: "A useful first stop before choosing a longer trail.",
       },
       {
@@ -345,7 +347,2049 @@ export const places: Place[] = [
     sourceUrl:
       "https://www.apa.gov.ge/en/eco-tourism/servisebi-da-tarifebi/LagodekhiProtectedAreas",
   },
+  {
+  "slug": "ganjala-church",
+  "name": {
+    "ka": "განჯალის საყდარი",
+    "en": "Ganjala Church"
+  },
+  "eyebrow": {
+    "ka": "განჯალა",
+    "en": "Ganjala"
+  },
+  "summary": {
+    "ka": "დარბაზული ეკლესია სოფლის ჩრდილოეთ ნაწილში.",
+    "en": "A hall church in the northern part of the village."
+  },
+  "description": {
+    "ka": "გამოცემის მიხედვით, ეკლესია განვითარებულ შუა საუკუნეებში უნდა იყოს აგებული და გვიან შუა საუკუნეებში გადაკეთებული. 2021 წლის აღწერაში დაზიანებული და მცენარეებით დაფარულია.",
+    "en": "The publication suggests medieval construction and later medieval alterations. Its 2021 description records damage and vegetation."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 24.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 24."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი განჯალა",
+    "en": "Ganjala village"
+  },
+  "settlement": {
+    "ka": "განჯალა",
+    "en": "Ganjala"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "განჯალა",
+    "en": "Ganjala"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.862212&mlon=46.145287#map=16/41.862212/46.145287",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=24",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "გამოცემის მიხედვით, ეკლესია განვითარებულ შუა საუკუნეებში უნდა იყოს აგებული და გვიან შუა საუკუნეებში გადაკეთებული. 2021 წლის აღწერაში დაზიანებული და მცენარეებით დაფარულია.",
+        "en": "The publication suggests medieval construction and later medieval alterations. Its 2021 description records damage and vegetation."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 24). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 24). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "gurgeniani-castle-house",
+  "name": {
+    "ka": "გურგენიანის ციხე-სახლი",
+    "en": "Gurgeniani Castle-house"
+  },
+  "eyebrow": {
+    "ka": "გურგენიანი",
+    "en": "Gurgeniani"
+  },
+  "summary": {
+    "ka": "ციხე-სახლი სოფლის ჩრდილო-დასავლეთ კიდეში.",
+    "en": "A castle-house on the northwestern edge of the village."
+  },
+  "description": {
+    "ka": "გვიანი შუა საუკუნეების მართკუთხა ნაგებობა ორი არათანაბარი ნაწილისგან შედგებოდა. 2021 წლის აღწერაში ნანგრევების სახითაა შემორჩენილი.",
+    "en": "The late medieval rectangular building consisted of two unequal sections. The 2021 publication records surviving ruins."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 24.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 24."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი გურგენიანი",
+    "en": "Gurgeniani village"
+  },
+  "settlement": {
+    "ka": "გურგენიანი",
+    "en": "Gurgeniani"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "გურგენიანი",
+    "en": "Gurgeniani"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.852439&mlon=46.204171#map=16/41.852439/46.204171",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=24",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "გვიანი შუა საუკუნეების მართკუთხა ნაგებობა ორი არათანაბარი ნაწილისგან შედგებოდა. 2021 წლის აღწერაში ნანგრევების სახითაა შემორჩენილი.",
+        "en": "The late medieval rectangular building consisted of two unequal sections. The 2021 publication records surviving ruins."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 24). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 24). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "gurgeniani-st-george",
+  "name": {
+    "ka": "გურგენიანის წმინდა გიორგის ეკლესია",
+    "en": "Gurgeniani St George Church"
+  },
+  "eyebrow": {
+    "ka": "გურგენიანი",
+    "en": "Gurgeniani"
+  },
+  "summary": {
+    "ka": "შუა საუკუნეების ეკლესია ციხე-სახლთან ახლოს.",
+    "en": "A medieval church near the castle-house."
+  },
+  "description": {
+    "ka": "მკვლევრები ეკლესიას არქიტექტურული ნიშნებით განვითარებულ შუა საუკუნეებს მიაკუთვნებენ. XVI საუკუნეში იგი განუახლებიათ და სამრეკლო დაუმატებიათ.",
+    "en": "Researchers date the church to the medieval period by its architecture. It was renovated and given a bell tower in the 16th century."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 25.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 25."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი გურგენიანი",
+    "en": "Gurgeniani village"
+  },
+  "settlement": {
+    "ka": "გურგენიანი",
+    "en": "Gurgeniani"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "გურგენიანი",
+    "en": "Gurgeniani"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.852550&mlon=46.203820#map=16/41.852550/46.203820",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=25",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "მკვლევრები ეკლესიას არქიტექტურული ნიშნებით განვითარებულ შუა საუკუნეებს მიაკუთვნებენ. XVI საუკუნეში იგი განუახლებიათ და სამრეკლო დაუმატებიათ.",
+        "en": "Researchers date the church to the medieval period by its architecture. It was renovated and given a bell tower in the 16th century."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 25). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 25). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "vardisubani-old-church",
+  "name": {
+    "ka": "ვარდისუბნის ძველი ეკლესია",
+    "en": "Vardisubani Old Church"
+  },
+  "eyebrow": {
+    "ka": "ვარდისუბანი",
+    "en": "Vardisubani"
+  },
+  "summary": {
+    "ka": "XVI–XVII საუკუნეების დარბაზული ეკლესია.",
+    "en": "A hall church dating to the 16th–17th centuries."
+  },
+  "description": {
+    "ka": "ეკლესია ქვითაა ნაგები. დასავლეთით მინაშენი ჰქონდა, რომელიც 2021 წლის აღწერის მიხედვით დანგრეულია.",
+    "en": "The church is built of stone. The 2021 description records a ruined western annex."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 26.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 26."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი ვარდისუბანი",
+    "en": "Vardisubani village"
+  },
+  "settlement": {
+    "ka": "ვარდისუბანი",
+    "en": "Vardisubani"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ვარდისუბანი",
+    "en": "Vardisubani"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.765912&mlon=46.149052#map=16/41.765912/46.149052",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=26",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "ეკლესია ქვითაა ნაგები. დასავლეთით მინაშენი ჰქონდა, რომელიც 2021 წლის აღწერის მიხედვით დანგრეულია.",
+        "en": "The church is built of stone. The 2021 description records a ruined western annex."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 26). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 26). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "vardisubani-virgin-mary",
+  "name": {
+    "ka": "ვარდისუბნის ღვთისმშობლის ეკლესია",
+    "en": "Vardisubani Church of the Virgin Mary"
+  },
+  "eyebrow": {
+    "ka": "ვარდისუბანი",
+    "en": "Vardisubani"
+  },
+  "summary": {
+    "ka": "XX საუკუნის დასაწყისის გუმბათოვანი ეკლესია.",
+    "en": "A domed church built in the early 20th century."
+  },
+  "description": {
+    "ka": "ეკლესიის სამხრეთით სამსართულიანი სამრეკლოა. აღწერა ეფუძნება 2021 წლის სამეცნიერო გამოცემას.",
+    "en": "A three-storey bell tower stands south of the church. The description follows the 2021 scholarly publication."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 26.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 26."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი ვარდისუბანი",
+    "en": "Vardisubani village"
+  },
+  "settlement": {
+    "ka": "ვარდისუბანი",
+    "en": "Vardisubani"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ვარდისუბანი",
+    "en": "Vardisubani"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.77124986&mlon=46.1467582#map=16/41.77124986/46.1467582",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=26",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "ეკლესიის სამხრეთით სამსართულიანი სამრეკლოა. აღწერა ეფუძნება 2021 წლის სამეცნიერო გამოცემას.",
+        "en": "A three-storey bell tower stands south of the church. The description follows the 2021 scholarly publication."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 26). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 26). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "tela-archangels",
+  "name": {
+    "ka": "თელას მთავარანგელოზთა მონასტერი",
+    "en": "Tela Archangels Monastery"
+  },
+  "eyebrow": {
+    "ka": "თელა",
+    "en": "Tela"
+  },
+  "summary": {
+    "ka": "სამონასტრო კომპლექსი თელას ქედზე.",
+    "en": "A monastic complex on the Tela ridge."
+  },
+  "description": {
+    "ka": "კომპლექსში ადრეული შუა საუკუნეების ბაზილიკა და მცირე ეკლესია შედიოდა. ბაზილიკა ალექსანდრე II-მ და დედოფალმა თინათინმა 1580–1594 წლებში აღადგინეს. 2021 წლის აღწერაში კომპლექსი ნანგრევებადაა შემორჩენილი.",
+    "en": "The complex included an early medieval basilica and a small church. Alexander II and Queen Tinatin restored the basilica in 1580–1594. The 2021 publication records ruins."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 28.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 28."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი თელა",
+    "en": "Tela village"
+  },
+  "settlement": {
+    "ka": "თელა",
+    "en": "Tela"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "თელა",
+    "en": "Tela"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.814522&mlon=46.156185#map=16/41.814522/46.156185",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=28",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "კომპლექსში ადრეული შუა საუკუნეების ბაზილიკა და მცირე ეკლესია შედიოდა. ბაზილიკა ალექსანდრე II-მ და დედოფალმა თინათინმა 1580–1594 წლებში აღადგინეს. 2021 წლის აღწერაში კომპლექსი ნანგრევებადაა შემორჩენილი.",
+        "en": "The complex included an early medieval basilica and a small church. Alexander II and Queen Tinatin restored the basilica in 1580–1594. The 2021 publication records ruins."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 28). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 28). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "tela-fortress",
+  "name": {
+    "ka": "თელას ციხე",
+    "en": "Tela Fortress"
+  },
+  "eyebrow": {
+    "ka": "თელა",
+    "en": "Tela"
+  },
+  "summary": {
+    "ka": "ციხის ნანგრევები თელას ქედზე.",
+    "en": "Fortress ruins on the Tela ridge."
+  },
+  "description": {
+    "ka": "მკვლევრები ციხეს ადრეულ შუა საუკუნეებს მიაკუთვნებენ. შემორჩენილია კარიბჭის მონაკვეთი და მართკუთხა კოშკების ნაწილები; სრული გეგმის აღდგენა დაზიანების გამო ვერ ხერხდება.",
+    "en": "Researchers attribute the fortress to the early medieval period. Parts of the gate and rectangular towers survive; damage prevents reconstruction of the full plan."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 30.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 30."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი თელა",
+    "en": "Tela village"
+  },
+  "settlement": {
+    "ka": "თელა",
+    "en": "Tela"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "თელა",
+    "en": "Tela"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.817140&mlon=46.148240#map=16/41.817140/46.148240",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=30",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "მკვლევრები ციხეს ადრეულ შუა საუკუნეებს მიაკუთვნებენ. შემორჩენილია კარიბჭის მონაკვეთი და მართკუთხა კოშკების ნაწილები; სრული გეგმის აღდგენა დაზიანების გამო ვერ ხერხდება.",
+        "en": "Researchers attribute the fortress to the early medieval period. Parts of the gate and rectangular towers survive; damage prevents reconstruction of the full plan."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 30). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 30). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "kabali-caravanserai",
+  "name": {
+    "ka": "კაბალის ქარვასლა-ფუნდუკი",
+    "en": "Kabali Caravanserai"
+  },
+  "eyebrow": {
+    "ka": "კაბალი",
+    "en": "Kabali"
+  },
+  "summary": {
+    "ka": "ქარვასლა გრემი–შემახის ისტორიულ გზაზე.",
+    "en": "A caravanserai on the historic Gremi–Shamakhi road."
+  },
+  "description": {
+    "ka": "XVI–XVII საუკუნეების ნაგებობა სავაჭრო გზას ემსახურებოდა. მოგვიანებით თავდაცვითი დანიშნულება შეიძინა. ვახუშტი ბაგრატიონი მას კართუბნის ციხედ მოიხსენიებს.",
+    "en": "The 16th–17th-century building served the trade road and later acquired a defensive role. Vakhushti Bagrationi refers to it as Kartubani Fortress."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 31.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 31."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი კაბალი",
+    "en": "Kabali village"
+  },
+  "settlement": {
+    "ka": "კაბალი",
+    "en": "Kabali"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "კაბალი",
+    "en": "Kabali"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.845161&mlon=46.127123#map=16/41.845161/46.127123",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=31",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "XVI–XVII საუკუნეების ნაგებობა სავაჭრო გზას ემსახურებოდა. მოგვიანებით თავდაცვითი დანიშნულება შეიძინა. ვახუშტი ბაგრატიონი მას კართუბნის ციხედ მოიხსენიებს.",
+        "en": "The 16th–17th-century building served the trade road and later acquired a defensive role. Vakhushti Bagrationi refers to it as Kartubani Fortress."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 31). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 31). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "kochalo-basilica",
+  "name": {
+    "ka": "ქოჩალოს ბაზილიკა — ლაგოდეხის მონასტერი",
+    "en": "Kochalo Basilica — Lagodekhi Monastery"
+  },
+  "eyebrow": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "summary": {
+    "ka": "ორნავიანი ბაზილიკა ქოჩალოს ქედზე.",
+    "en": "A two-nave basilica on the Kochalo ridge."
+  },
+  "description": {
+    "ka": "2021 წლის კვლევა თავდაპირველ ნაგებობას VI–VII საუკუნეებით ათარიღებს, განახლებას კი X საუკუნეს უკავშირებს. სამხრეთის შესასვლელთან ასომთავრული წარწერაა აღწერილი.",
+    "en": "The 2021 study dates the original building to the 6th–7th centuries and renovation to the 10th century. An Asomtavruli inscription is recorded at the southern entrance."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 35.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 35."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "ქალაქი ლაგოდეხი",
+    "en": "Lagodekhi town"
+  },
+  "settlement": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.836200&mlon=46.286091#map=16/41.836200/46.286091",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=35",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "2021 წლის კვლევა თავდაპირველ ნაგებობას VI–VII საუკუნეებით ათარიღებს, განახლებას კი X საუკუნეს უკავშირებს. სამხრეთის შესასვლელთან ასომთავრული წარწერაა აღწერილი.",
+        "en": "The 2021 study dates the original building to the 6th–7th centuries and renovation to the 10th century. An Asomtavruli inscription is recorded at the southern entrance."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 35). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 35). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "kazan-church",
+  "name": {
+    "ka": "ყაზანის ღვთისმშობლის ხატის ეკლესია",
+    "en": "Church of the Kazan Icon of the Virgin Mary"
+  },
+  "eyebrow": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "summary": {
+    "ka": "XIX საუკუნის ბოლოს აგებული ეკლესია ქალაქში.",
+    "en": "A church built in the town in the late 19th century."
+  },
+  "description": {
+    "ka": "სამნავიან ეკლესიას დასავლეთით სამრეკლო აქვს. გასაბჭოების შემდეგ გუმბათი მოანგრიეს, შენობა კი კლუბად და საწყობად გამოიყენებოდა.",
+    "en": "The three-nave church has a western bell tower. After Sovietization its dome was demolished and the building was used as a club and warehouse."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 37.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 37."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "ქალაქი ლაგოდეხი",
+    "en": "Lagodekhi town"
+  },
+  "settlement": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.82360&mlon=46.27535#map=16/41.82360/46.27535",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=37",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "სამნავიან ეკლესიას დასავლეთით სამრეკლო აქვს. გასაბჭოების შემდეგ გუმბათი მოანგრიეს, შენობა კი კლუბად და საწყობად გამოიყენებოდა.",
+        "en": "The three-nave church has a western bell tower. After Sovietization its dome was demolished and the building was used as a club and warehouse."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 37). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 37). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "leliani-st-theodore",
+  "name": {
+    "ka": "ლელიანის წმინდა თევდორეს ეკლესია",
+    "en": "Leliani St Theodore Church"
+  },
+  "eyebrow": {
+    "ka": "ლელიანი",
+    "en": "Leliani"
+  },
+  "summary": {
+    "ka": "ისტორიული ეკლესია სოფლის სასაფლაოზე.",
+    "en": "A historic church in the village cemetery."
+  },
+  "description": {
+    "ka": "2021 წლის კვლევა ეკლესიას X–XI საუკუნეებით ათარიღებს; დაცული ტერიტორიების სააგენტო XI–XII საუკუნეებს უთითებს. XVI საუკუნის მეორე ნახევარში ეკლესია განაახლეს და სამხრეთის მინაშენზე სამრეკლო ააგეს.",
+    "en": "The 2021 study dates the church to the 10th–11th centuries; the Agency of Protected Areas gives the 11th–12th centuries. In the later 16th century it was renovated and a bell tower added over the southern annex."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 39.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 39."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი ლელიანი",
+    "en": "Leliani village"
+  },
+  "settlement": {
+    "ka": "ლელიანი",
+    "en": "Leliani"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ლელიანი",
+    "en": "Leliani"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.819299&mlon=45.953632#map=16/41.819299/45.953632",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=39",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "2021 წლის კვლევა ეკლესიას X–XI საუკუნეებით ათარიღებს; დაცული ტერიტორიების სააგენტო XI–XII საუკუნეებს უთითებს. XVI საუკუნის მეორე ნახევარში ეკლესია განაახლეს და სამხრეთის მინაშენზე სამრეკლო ააგეს.",
+        "en": "The 2021 study dates the church to the 10th–11th centuries; the Agency of Protected Areas gives the 11th–12th centuries. In the later 16th century it was renovated and a bell tower added over the southern annex."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 39). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 39). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "leliani-chreli-sakdari",
+  "name": {
+    "ka": "ლელიანის ჭრელი საყდარი",
+    "en": "Leliani Chreli Sakdari"
+  },
+  "eyebrow": {
+    "ka": "ლელიანი",
+    "en": "Leliani"
+  },
+  "summary": {
+    "ka": "XVI–XVII საუკუნეების ეკლესია სოფლის სამხრეთ-აღმოსავლეთით.",
+    "en": "A 16th–17th-century church southeast of the village."
+  },
+  "description": {
+    "ka": "დარბაზული ეკლესია ვენახებში დგას. 2021 წლის აღწერის მიხედვით, დასავლეთის მინაშენი დანგრეულია.",
+    "en": "The hall church stands among vineyards. The 2021 description records a ruined western annex."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 42.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 42."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი ლელიანი",
+    "en": "Leliani village"
+  },
+  "settlement": {
+    "ka": "ლელიანი",
+    "en": "Leliani"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ლელიანი",
+    "en": "Leliani"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.796768&mlon=45.967140#map=16/41.796768/45.967140",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=42",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "დარბაზული ეკლესია ვენახებში დგას. 2021 წლის აღწერის მიხედვით, დასავლეთის მინაშენი დანგრეულია.",
+        "en": "The hall church stands among vineyards. The 2021 description records a ruined western annex."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 42). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 42). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "matsimi-caravanserai",
+  "name": {
+    "ka": "მაწიმის ქარვასლა-ფუნდუკი",
+    "en": "Matsimi Caravanserai"
+  },
+  "eyebrow": {
+    "ka": "მაწიმი",
+    "en": "Matsimi"
+  },
+  "summary": {
+    "ka": "ისტორიული ქარვასლა სასაზღვრო ზონაში.",
+    "en": "A historic caravanserai in the border zone."
+  },
+  "description": {
+    "ka": "ნაგებობა გრემი–შემახის საქარავნო გზას ემსახურებოდა. მისი ნაწილი აზერბაიჯანის ტერიტორიაზეა. სტუმრობა წინასწარ უნდა შეთანხმდეს შესაბამის უწყებასთან.",
+    "en": "The building served the Gremi–Shamakhi caravan road. Part lies in Azerbaijan. Access must be arranged with the relevant authority in advance."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 46.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 46."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი მაწიმი",
+    "en": "Matsimi village"
+  },
+  "settlement": {
+    "ka": "მაწიმი",
+    "en": "Matsimi"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "მაწიმი",
+    "en": "Matsimi"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.775830&mlon=46.303210#map=16/41.775830/46.303210",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=46",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "ნაგებობა გრემი–შემახის საქარავნო გზას ემსახურებოდა. მისი ნაწილი აზერბაიჯანის ტერიტორიაზეა. სტუმრობა წინასწარ უნდა შეთანხმდეს შესაბამის უწყებასთან.",
+        "en": "The building served the Gremi–Shamakhi caravan road. Part lies in Azerbaijan. Access must be arranged with the relevant authority in advance."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 46). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 46). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "mskhalgori-monastery",
+  "name": {
+    "ka": "მსხალგორის სამონასტრო კომპლექსი",
+    "en": "Mskhalgori Monastic Complex"
+  },
+  "eyebrow": {
+    "ka": "მსხალგორი",
+    "en": "Mskhalgori"
+  },
+  "summary": {
+    "ka": "სამონასტრო ნანგრევები მსხალგორის ქედზე.",
+    "en": "Monastic ruins on the Mskhalgori ridge."
+  },
+  "description": {
+    "ka": "კომპლექსში ორნავიანი ბაზილიკა, წმინდა გიორგის ეკლესია, მარანი და სამეურნეო ნაგებობები შედიოდა. კვლევა მშენებლობის ეტაპებს VII–XIV საუკუნეებს უკავშირებს. არქეოლოგიური სამუშაოები 2015–2018 წლებში ჩატარდა.",
+    "en": "The complex included a two-nave basilica, St George Church, a wine press and domestic buildings. The study places its phases in the 7th–14th centuries. Excavations took place in 2015–2018."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 48.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 48."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი მსხალგორი",
+    "en": "Mskhalgori village"
+  },
+  "settlement": {
+    "ka": "მსხალგორი",
+    "en": "Mskhalgori"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "მსხალგორი",
+    "en": "Mskhalgori"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.882396&mlon=46.192972#map=16/41.882396/46.192972",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=48",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "კომპლექსში ორნავიანი ბაზილიკა, წმინდა გიორგის ეკლესია, მარანი და სამეურნეო ნაგებობები შედიოდა. კვლევა მშენებლობის ეტაპებს VII–XIV საუკუნეებს უკავშირებს. არქეოლოგიური სამუშაოები 2015–2018 წლებში ჩატარდა.",
+        "en": "The complex included a two-nave basilica, St George Church, a wine press and domestic buildings. The study places its phases in the 7th–14th centuries. Excavations took place in 2015–2018."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 48). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 48). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "lako-st-nino",
+  "name": {
+    "ka": "ლაკოს წმინდა ნინოს ეკლესია",
+    "en": "Lako St Nino Church"
+  },
+  "eyebrow": {
+    "ka": "მსხალგორი",
+    "en": "Mskhalgori"
+  },
+  "summary": {
+    "ka": "დარბაზული ეკლესია კაბალის ხეობაში.",
+    "en": "A hall church in the Kabali valley."
+  },
+  "description": {
+    "ka": "ეკლესია მსხალგორის ჩრდილო-დასავლეთით, მდინარე კაბალის მარცხენა მხარეს მდებარეობს. მკვლევრები მას განვითარებულ შუა საუკუნეებს მიაკუთვნებენ.",
+    "en": "The church lies northwest of Mskhalgori, on the left bank of the Kabali River. Researchers attribute it to the medieval period."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 52.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 52."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი მსხალგორი",
+    "en": "Mskhalgori village"
+  },
+  "settlement": {
+    "ka": "მსხალგორი",
+    "en": "Mskhalgori"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "მსხალგორი",
+    "en": "Mskhalgori"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.900140&mlon=46.167140#map=16/41.900140/46.167140",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=52",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "ეკლესია მსხალგორის ჩრდილო-დასავლეთით, მდინარე კაბალის მარცხენა მხარეს მდებარეობს. მკვლევრები მას განვითარებულ შუა საუკუნეებს მიაკუთვნებენ.",
+        "en": "The church lies northwest of Mskhalgori, on the left bank of the Kabali River. Researchers attribute it to the medieval period."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 52). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 52). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "natsiskvilari-st-theodore",
+  "name": {
+    "ka": "ნაწისქვილარის წმინდა თევდორეს ეკლესია",
+    "en": "Natsiskvilari St Theodore Church"
+  },
+  "eyebrow": {
+    "ka": "ნაწისქვილარი",
+    "en": "Natsiskvilari"
+  },
+  "summary": {
+    "ka": "გვიანი შუა საუკუნეების ეკლესია სოფლის დასავლეთით.",
+    "en": "A late medieval church west of the village."
+  },
+  "description": {
+    "ka": "დარბაზული ეკლესია ვენახებში, გზის პირას დგას. ნაგებია ნატეხი და რიყის ქვით. 2021 წლის გამოცემაში აღდგენილადაა აღწერილი.",
+    "en": "The hall church stands beside a road among vineyards and is built of rubble and river stone. The 2021 publication describes it as restored."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 53.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 53."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი ნაწისქვილარი",
+    "en": "Natsiskvilari village"
+  },
+  "settlement": {
+    "ka": "ნაწისქვილარი",
+    "en": "Natsiskvilari"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ნაწისქვილარი",
+    "en": "Natsiskvilari"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.805716&mlon=46.109014#map=16/41.805716/46.109014",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=53",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "დარბაზული ეკლესია ვენახებში, გზის პირას დგას. ნაგებია ნატეხი და რიყის ქვით. 2021 წლის გამოცემაში აღდგენილადაა აღწერილი.",
+        "en": "The hall church stands beside a road among vineyards and is built of rubble and river stone. The 2021 publication describes it as restored."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 53). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 53). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "onanauri-virgin-mary",
+  "name": {
+    "ka": "ონანაურის ღვთისმშობლის ეკლესია",
+    "en": "Onanauri Church of the Virgin Mary"
+  },
+  "eyebrow": {
+    "ka": "ონანაური",
+    "en": "Onanauri"
+  },
+  "summary": {
+    "ka": "ეკლესია შიდა და გარე კედლის მხატვრობით.",
+    "en": "A church with interior and exterior wall paintings."
+  },
+  "description": {
+    "ka": "ეკლესია სოფლის სასაფლაოზე დგას. განვითარებულ შუა საუკუნეებშია აგებული და XVI–XVII საუკუნეებში აღდგენილი და მოხატული. მხატვრობა დასავლეთის ფასადზეცაა შემორჩენილი.",
+    "en": "The church stands in the village cemetery. It was built in the medieval period and restored and painted in the 16th–17th centuries. Paintings also survive on the western facade."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 54.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 54."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი ონანაური",
+    "en": "Onanauri village"
+  },
+  "settlement": {
+    "ka": "ონანაური",
+    "en": "Onanauri"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ონანაური",
+    "en": "Onanauri"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.812604&mlon=45.998499#map=16/41.812604/45.998499",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=54",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "ეკლესია სოფლის სასაფლაოზე დგას. განვითარებულ შუა საუკუნეებშია აგებული და XVI–XVII საუკუნეებში აღდგენილი და მოხატული. მხატვრობა დასავლეთის ფასადზეცაა შემორჩენილი.",
+        "en": "The church stands in the village cemetery. It was built in the medieval period and restored and painted in the 16th–17th centuries. Paintings also survive on the western facade."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 54). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 54). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "salesavi-church",
+  "name": {
+    "ka": "სალესავის ხევის ეკლესია",
+    "en": "Salesavi Gorge Church"
+  },
+  "eyebrow": {
+    "ka": "რაჭისუბანი",
+    "en": "Rachisubani"
+  },
+  "summary": {
+    "ka": "შუა საუკუნეების ეკლესია რაჭისუბნის ჩრდილოეთით.",
+    "en": "A medieval church north of Rachisubani."
+  },
+  "description": {
+    "ka": "დარბაზული ეკლესია სალესავის ხევში მდებარეობს. მკვლევრები მას განვითარებულ შუა საუკუნეებს მიაკუთვნებენ. მისასვლელი გზა წინასწარ უნდა დაზუსტდეს.",
+    "en": "The hall church is in the Salesavi gorge. Researchers attribute it to the medieval period. Confirm the access route before visiting."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 55.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 55."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი რაჭისუბანი",
+    "en": "Rachisubani village"
+  },
+  "settlement": {
+    "ka": "რაჭისუბანი",
+    "en": "Rachisubani"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "რაჭისუბანი",
+    "en": "Rachisubani"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.833894&mlon=46.320708#map=16/41.833894/46.320708",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=55",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "დარბაზული ეკლესია სალესავის ხევში მდებარეობს. მკვლევრები მას განვითარებულ შუა საუკუნეებს მიაკუთვნებენ. მისასვლელი გზა წინასწარ უნდა დაზუსტდეს.",
+        "en": "The hall church is in the Salesavi gorge. Researchers attribute it to the medieval period. Confirm the access route before visiting."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 55). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 55). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "sakobo-st-george",
+  "name": {
+    "ka": "საქობოს წმინდა გიორგის ეკლესია",
+    "en": "Sakobo St George Church"
+  },
+  "eyebrow": {
+    "ka": "საქობო",
+    "en": "Sakobo"
+  },
+  "summary": {
+    "ka": "ეკლესია სოფლის ჩრდილო-დასავლეთით.",
+    "en": "A church northwest of the village."
+  },
+  "description": {
+    "ka": "გამოცემის მიხედვით, ეკლესია XV–XVI საუკუნეებით თარიღდება. მოგვიანებით განახლებამ მისი თავდაპირველი სახე მნიშვნელოვნად შეცვალა.",
+    "en": "The publication dates the church to the 15th–16th centuries. Later restoration substantially changed its original appearance."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 57.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 57."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი საქობო",
+    "en": "Sakobo village"
+  },
+  "settlement": {
+    "ka": "საქობო",
+    "en": "Sakobo"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "საქობო",
+    "en": "Sakobo"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.753632&mlon=46.117719#map=16/41.753632/46.117719",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=57",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "გამოცემის მიხედვით, ეკლესია XV–XVI საუკუნეებით თარიღდება. მოგვიანებით განახლებამ მისი თავდაპირველი სახე მნიშვნელოვნად შეცვალა.",
+        "en": "The publication dates the church to the 15th–16th centuries. Later restoration substantially changed its original appearance."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 57). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 57). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "fodaani-st-george",
+  "name": {
+    "ka": "ფოდაანის წმინდა გიორგის ეკლესია",
+    "en": "Fodaani St George Church"
+  },
+  "eyebrow": {
+    "ka": "ფოდაანი",
+    "en": "Fodaani"
+  },
+  "summary": {
+    "ka": "ისტორიული ეკლესია სოფლის სასაფლაოზე.",
+    "en": "A historic church in the village cemetery."
+  },
+  "description": {
+    "ka": "საარქივო აღწერები თავდაპირველ ეკლესიას IX–X საუკუნეებით ათარიღებს. XVI–XVII საუკუნეებში იგი აგურით განუახლებიათ. XXI საუკუნის დასაწყისის აღდგენამ ძველი არქიტექტურული სახე შეცვალა.",
+    "en": "Archival descriptions date the original church to the 9th–10th centuries. It was renovated with brick in the 16th–17th centuries. Early 21st-century restoration changed its historic appearance."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 57.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 57."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი ფოდაანი",
+    "en": "Fodaani village"
+  },
+  "settlement": {
+    "ka": "ფოდაანი",
+    "en": "Fodaani"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ფოდაანი",
+    "en": "Fodaani"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.799054&mlon=46.028135#map=16/41.799054/46.028135",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=57",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "საარქივო აღწერები თავდაპირველ ეკლესიას IX–X საუკუნეებით ათარიღებს. XVI–XVII საუკუნეებში იგი აგურით განუახლებიათ. XXI საუკუნის დასაწყისის აღდგენამ ძველი არქიტექტურული სახე შეცვალა.",
+        "en": "Archival descriptions date the original church to the 9th–10th centuries. It was renovated with brick in the 16th–17th centuries. Early 21st-century restoration changed its historic appearance."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 57). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 57). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "pona-trinity",
+  "name": {
+    "ka": "ფონას წმინდა სამების კომპლექსი",
+    "en": "Pona Holy Trinity Complex"
+  },
+  "eyebrow": {
+    "ka": "ფონა",
+    "en": "Pona"
+  },
+  "summary": {
+    "ka": "ეკლესია, ეკვდერი და სამრეკლო სოფლის ჩრდილო-დასავლეთით.",
+    "en": "A church, chapel and bell tower northwest of the village."
+  },
+  "description": {
+    "ka": "კომპლექსი XVI საუკუნის მეორე ნახევრით თარიღდება. ეკლესია დარბაზულია, დასავლეთით ორსართულიანი სამრეკლო აქვს. ტაძარი და ეკვდერი 2010 წელს აღადგინეს.",
+    "en": "The complex dates to the second half of the 16th century. The hall church has a two-storey western bell tower. The church and chapel were restored in 2010."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 59.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 59."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი ფონა",
+    "en": "Pona village"
+  },
+  "settlement": {
+    "ka": "ფონა",
+    "en": "Pona"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ფონა",
+    "en": "Pona"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.868071&mlon=46.111523#map=16/41.868071/46.111523",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=59",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "კომპლექსი XVI საუკუნის მეორე ნახევრით თარიღდება. ეკლესია დარბაზულია, დასავლეთით ორსართულიანი სამრეკლო აქვს. ტაძარი და ეკვდერი 2010 წელს აღადგინეს.",
+        "en": "The complex dates to the second half of the 16th century. The hall church has a two-storey western bell tower. The church and chapel were restored in 2010."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 59). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 59). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "shroma-north-church",
+  "name": {
+    "ka": "შრომის ჩრდილოეთის ეკლესია",
+    "en": "Shroma Northern Church"
+  },
+  "eyebrow": {
+    "ka": "შრომა",
+    "en": "Shroma"
+  },
+  "summary": {
+    "ka": "დარბაზული ეკლესიის ნანგრევები სოფლის ჩრდილოეთით.",
+    "en": "Ruins of a hall church north of the village."
+  },
+  "description": {
+    "ka": "ეკლესია შრომისხევის მარჯვენა მხარეს, ქედზე მდებარეობს. კვლევის მიხედვით, განვითარებულ შუა საუკუნეებში უნდა იყოს აგებული. 2021 წლის აღწერა ჩამონგრეულ კამარასა და დაზიანებულ კედლებს აღნიშნავს.",
+    "en": "The church is on a ridge on the right bank of Shromiskhevi. The study suggests medieval construction. Its 2021 description records a collapsed vault and damaged walls."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 60.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 60."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი შრომა",
+    "en": "Shroma village"
+  },
+  "settlement": {
+    "ka": "შრომა",
+    "en": "Shroma"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "შრომა",
+    "en": "Shroma"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.844971&mlon=46.256615#map=16/41.844971/46.256615",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=60",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "ეკლესია შრომისხევის მარჯვენა მხარეს, ქედზე მდებარეობს. კვლევის მიხედვით, განვითარებულ შუა საუკუნეებში უნდა იყოს აგებული. 2021 წლის აღწერა ჩამონგრეულ კამარასა და დაზიანებულ კედლებს აღნიშნავს.",
+        "en": "The church is on a ridge on the right bank of Shromiskhevi. The study suggests medieval construction. Its 2021 description records a collapsed vault and damaged walls."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 60). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 60). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "shroma-south-church",
+  "name": {
+    "ka": "შრომის სამხრეთის ეკლესია",
+    "en": "Shroma Southern Church"
+  },
+  "eyebrow": {
+    "ka": "შრომა",
+    "en": "Shroma"
+  },
+  "summary": {
+    "ka": "ადრეული შუა საუკუნეების ეკლესიის ნანგრევები.",
+    "en": "Ruins of an early medieval church."
+  },
+  "description": {
+    "ka": "ეკლესია სოფლის სამხრეთით, შრომისხევის მარცხენა მხარეს მდებარეობს. ჩრდილოეთისა და სამხრეთის გალერეები ჰქონდა. 2021 წლის აღწერაში ჩრდილოეთის გალერეა და სხვა ნაწილების კონტურებია შემორჩენილი.",
+    "en": "The church lies south of the village on the left bank of Shromiskhevi. It had northern and southern galleries. The 2021 publication records the northern gallery and outlines of other sections."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 61.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 61."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი შრომა",
+    "en": "Shroma village"
+  },
+  "settlement": {
+    "ka": "შრომა",
+    "en": "Shroma"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "შრომა",
+    "en": "Shroma"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.775733&mlon=46.228000#map=16/41.775733/46.228000",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=61",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "ეკლესია სოფლის სამხრეთით, შრომისხევის მარცხენა მხარეს მდებარეობს. ჩრდილოეთისა და სამხრეთის გალერეები ჰქონდა. 2021 წლის აღწერაში ჩრდილოეთის გალერეა და სხვა ნაწილების კონტურებია შემორჩენილი.",
+        "en": "The church lies south of the village on the left bank of Shromiskhevi. It had northern and southern galleries. The 2021 publication records the northern gallery and outlines of other sections."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 61). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 61). The present condition must be checked locally."
+      }
+    }
+  ]
+},
+  {
+  "slug": "khoshatiani-virgin-mary",
+  "name": {
+    "ka": "ხოშატიანის ღვთისმშობლის ეკლესია",
+    "en": "Khoshatiani Church of the Virgin Mary"
+  },
+  "eyebrow": {
+    "ka": "ხოშატიანი",
+    "en": "Khoshatiani"
+  },
+  "summary": {
+    "ka": "ეკლესია XVI–XVII საუკუნეების მხატვრობით.",
+    "en": "A church with 16th–17th-century wall paintings."
+  },
+  "description": {
+    "ka": "დარბაზული ეკლესია სასაფლაოზე დგას. გამოცემა ტაძარსა და სამრეკლოს სავარაუდოდ XVI საუკუნით ათარიღებს. დასავლეთით ორსართულიანი სამრეკლოა; შიგნით მხატვრობის ფრაგმენტებია აღწერილი.",
+    "en": "The hall church stands in a cemetery. The publication tentatively dates the church and bell tower to the 16th century. A two-storey tower stands west; fragments of interior paintings are documented."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 62.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 62."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "სოფელი ხოშატიანი",
+    "en": "Khoshatiani village"
+  },
+  "settlement": {
+    "ka": "ხოშატიანი",
+    "en": "Khoshatiani"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ხოშატიანი",
+    "en": "Khoshatiani"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "მონახულებამდე გადაამოწმეთ მისასვლელი გზა და წვდომის პირობები. ნანგრევების კედლებზე ნუ ახვალთ.",
+      "en": "Confirm the access route and visiting conditions. Do not climb ruined walls."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/?mlat=41.843494&mlon=46.030803#map=16/41.843494/46.030803",
+  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=62",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "დარბაზული ეკლესია სასაფლაოზე დგას. გამოცემა ტაძარსა და სამრეკლოს სავარაუდოდ XVI საუკუნით ათარიღებს. დასავლეთით ორსართულიანი სამრეკლოა; შიგნით მხატვრობის ფრაგმენტებია აღწერილი.",
+        "en": "The hall church stands in a cemetery. The publication tentatively dates the church and bell tower to the 16th century. A two-storey tower stands west; fragments of interior paintings are documented."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "მონაცემები აღებულია 2021 წლის გამოცემიდან (გვ. 62). ძეგლის დღევანდელი მდგომარეობა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on the 2021 publication (p. 62). The present condition must be checked locally."
+      }
+    }
+  ]
+},
 ];
+
+export const heritageSource = "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf";
 
 export const homeImages = images;
 
@@ -358,16 +2402,16 @@ export const timeline = [
     year: { ka: "უძველესი დრო", en: "Ancient times" },
     title: { ka: "ალაზნის ველის ადრეული კვალი", en: "Early traces in the Alazani valley" },
     text: {
-      ka: "რეგიონის მუზეუმის არქეოლოგიური კოლექციები ადგილობრივი ცხოვრების მრავალფენიან ისტორიაზე მეტყველებს. Georgia Travel-ის მიმოხილვა ადამიანის აქაურობას ათასწლეულებით თარიღდება.",
+      ka: "ლაგოდეხის მუნიციპალიტეტში აღმოჩენილია პრეისტორიული ნამოსახლარები და სამარხები. არქეოლოგიური მასალა ადგილობრივ მუზეუმშიცაა წარმოდგენილი.",
       en: "Archaeological collections in the local museum reveal layers of life in the region. Georgia Travel describes human presence here as dating back thousands of years.",
     },
   },
   {
-    year: { ka: "VIII საუკუნე", en: "8th century" },
+    year: { ka: "1010–1014 წლები", en: "1010–1014" },
     title: { ka: "პირველი წერილობითი ხსენება", en: "First written mention" },
     text: {
-      ka: "ისტორიულ წყაროებში სახელწოდებები Lagoeti, Lakuati და Lakuasti გვხვდება. შემდგომ ეპოქებში ტერიტორია ჰერეთთან და კახეთის სამეფოსთან არის დაკავშირებული.",
-      en: "Historical sources use the names Lagoeti, Lakuati and Lakuasti. Later periods connect the territory with Hereti and the Kingdom of Kakheti.",
+      ka: "2021 წლის კვლევის მიხედვით, ლაგოდეხი მელქისედეკ I-ის 1010–1014 წლების საბუთში იხსენიება. ტერიტორია ისტორიული ჰერეთის ნაწილია.",
+      en: "The 2021 study identifies a mention of Lagodekhi in a document of Catholicos Melkisedek I from 1010–1014. The area is part of historic Hereti.",
     },
   },
   {
@@ -382,7 +2426,7 @@ export const timeline = [
     year: "1975",
     title: { ka: "ქალაქის მუზეუმის გახსნა", en: "The town museum opens" },
     text: {
-      ka: "საკრაევდმცოდნეო მუზეუმმა არქეოლოგიური, ეთნოგრაფიული, ნუმიზმატიკური და ფოტომასალის შეგროვება და წარმოჩენა დაიწყო.",
+      ka: "მხარეთმცოდნეობის მუზეუმმა არქეოლოგიური, ეთნოგრაფიული, ნუმიზმატიკური და ფოტომასალის შეგროვება და წარმოჩენა დაიწყო.",
       en: "The local history museum began collecting and presenting archaeological, ethnographic, numismatic and photographic material.",
     },
   },
@@ -423,7 +2467,7 @@ export const traditions = [
   },
   {
     name: { ka: "ნოვრუზ-ბაირამობა", en: "Nowruz-Bairamoba" },
-    timing: { ka: "გაზაფხულის გათანასწორება", en: "Spring equinox" },
+    timing: { ka: "გაზაფხულის ბუნიობა", en: "Spring equinox" },
     description: {
       ka: "დღესასწაული ბუნების გამოცოცხლებასა და ახალი სეზონის დაწყებას უკავშირდება — მუნიციპალიტეტის მრავალფეროვანი კულტურული ტრადიციის ნაწილი.",
       en: "A celebration of nature’s renewal and the new season, part of the municipality’s diverse cultural traditions.",
