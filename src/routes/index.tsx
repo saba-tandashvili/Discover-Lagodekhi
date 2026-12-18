@@ -335,20 +335,26 @@ function HomePage() {
                 <ArrowUpRight className="size-4" />
               </Link>
             </div>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid content-center gap-4">
               {traditions.slice(0, 3).map((tradition, index) => (
                 <div
                   key={local(tradition.name)}
-                  className="rounded-3xl border border-primary-foreground/15 bg-primary-foreground/5 p-6"
+                  className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl border border-primary-foreground/15 bg-primary-foreground/5 p-5 sm:gap-6 sm:p-6"
                 >
-                  <CalendarDays className="size-5 text-accent" />
-                  <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.14em] text-primary-foreground/50">
-                    0{index + 1}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl font-semibold">
-                    {local(tradition.name)}
-                  </h3>
-                  <p className="mt-2 text-xs leading-5 text-accent">{local(tradition.timing)}</p>
+                  <div className="flex size-14 shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-primary-foreground/5 sm:size-16">
+                    <CalendarDays className="size-5 text-accent" />
+                    <span className="text-[10px] font-bold tracking-[0.14em] text-primary-foreground/50">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-xl font-semibold leading-snug sm:text-2xl">
+                      {local(tradition.name)}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-accent">
+                      {local(tradition.timing)}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
