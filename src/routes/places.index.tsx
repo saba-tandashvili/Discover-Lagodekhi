@@ -2,13 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { z } from "zod";
 import { PlaceCard } from "@/components/PlaceCard";
-import { places, type PlaceCategory } from "@/lib/content";
+import { places, filterPlaces, type PlaceCategory } from "@/lib/content";
 import { useLanguage } from "@/lib/i18n";
 
 const searchSchema = z.object({
   q: z.string().optional(),
   category: z.string().optional(),
   duration: z.string().optional(),
+  village: z.string().optional(),
 });
 
 export const Route = createFileRoute("/places/")({
@@ -37,25 +38,10 @@ function PlacesPage() {
   const { language, local, t } = useLanguage();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const query = (search.q ?? "").trim().toLocaleLowerCase();
-  const filtered = places.filter((place) => {
-    const matchesText =
-      !query ||
-      `${local(place.name)} ${local(place.summary)} ${local(place.location)}`
-        .toLocaleLowerCase()
-        .includes(query);
-    const matchesCategory =
-      !search.category || search.category === "all" || place.category === search.category;
-    const matchesDuration =
-      !search.duration ||
-      search.duration === "all" ||
-      (search.duration === "short" && place.visitHours <= 2) ||
-      (search.duration === "day" && !place.days && place.visitHours > 2) ||
-      (search.duration === "multi" && Boolean(place.days));
-    return matchesText && matchesCategory && matchesDuration;
-  });
+  const filtered = filterPlaces(search);
+  const villages = [...new Map(places.filter((place) => place.settlement).map((place) => [place.settlement!.ka, place.settlement!])).values()].sort((a, b) => a.ka.localeCompare(b.ka, "ka"));
   const hasFilters = Boolean(
-    search.q ||
+    search.q || search.village ||
     (search.category && search.category !== "all") ||
     (search.duration && search.duration !== "all"),
   );
@@ -63,6 +49,7 @@ function PlacesPage() {
     q?: string | undefined;
     category?: string | undefined;
     duration?: string | undefined;
+    village?: string | undefined;
   }) => {
     void navigate({
       to: "/places",
@@ -82,16 +69,16 @@ function PlacesPage() {
       <section className="texture-paper border-b border-border/70">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-            {language === "ka" ? "ადგილების ცოცხალი კატალოგი" : "A living catalogue of places"}
+            {language === "ka" ? "ლაგოდეხის მუნიციპალიტეტის ადგილები" : "Places across Lagodekhi municipality"}
           </p>
           <div className="mt-4 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.08] tracking-tight text-primary sm:text-6xl">
-              {language === "ka" ? "საით მივიდეთ შემდეგ?" : "Where shall we go next?"}
+              {language === "ka" ? "ლაგოდეხის სანახაობები" : "Lagodekhi sights"}
             </h1>
             <p className="max-w-xl text-base leading-8 text-muted-foreground">
               {language === "ka"
-                ? "მოძებნე ინტერესით, კატეგორიით ან ხელმისაწვდომი დროით. ყველა ბილიკის მანძილი და საორიენტაციო ხანგრძლივობა წინასწარ ნახე."
-                : "Search by interest, category or available time. Compare trail distance and indicative duration before you go."}
+                ? "მოძებნე ადგილი ან სოფელი. კატალოგშია ოფიციალური ბილიკები და 2021 წლის კვლევაში აღწერილი ძეგლები. ზოგი ადგილის მანძილი და მონახულების დრო დაუზუსტებელია."
+                : "Search by place or village. The catalogue includes official trails and monuments documented in the 2021 study. Some visiting distances and times are not confirmed."}
             </p>
           </div>
         </div>
@@ -155,6 +142,13 @@ function PlacesPage() {
               </select>
             </label>
           </div>
+          <label className="mt-5 flex flex-wrap items-center gap-3 border-t border-border pt-5 text-sm font-semibold text-primary">
+            {language === "ka" ? "ქალაქი / სოფელი" : "Town / village"}
+            <select aria-label={language === "ka" ? "ქალაქი / სოფელი" : "Town / village"} value={search.village ?? ""} onChange={(event) => update({ village: event.target.value || undefined })} className="h-11 max-w-full rounded-full border border-input bg-background px-4 text-sm">
+              <option value="">{language === "ka" ? "ყველა დასახლება" : "All settlements"}</option>
+              {villages.map((village) => <option key={village.ka} value={village.ka}>{local(village)}</option>)}
+            </select>
+          </label>
         </div>
 
         <div className="mb-7 mt-8 flex items-center justify-between gap-4">

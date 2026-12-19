@@ -14,6 +14,7 @@ import {
   Plus,
   ShieldCheck,
 } from "lucide-react";
+import { HistoricalStages } from "@/components/HistoricalStages";
 import { PlaceCard } from "@/components/PlaceCard";
 import { getPlace, places } from "@/lib/content";
 import { useLanguage } from "@/lib/i18n";
@@ -113,7 +114,7 @@ function PlaceDetailsPage() {
               </a>
             </div>
           </div>
-          <figure className="relative">
+          {place.image ? <figure className="relative">
             <div className="aspect-[4/3] overflow-hidden rounded-[2rem] bg-muted shadow-[0_30px_60px_-40px_var(--color-primary)]">
               <img
                 src={place.image}
@@ -133,7 +134,7 @@ function PlaceDetailsPage() {
                 {place.credit}
               </a>
             </figcaption>
-          </figure>
+          </figure> : <div className="rounded-[2rem] border border-border bg-secondary p-8"><Landmark className="size-10 text-accent" /><h2 className="mt-5 font-display text-2xl font-semibold text-primary">{local(place.location)}</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{local(place.description)}</p><a href={place.sourceUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary underline">{t("source")} · 2021 <ExternalLink className="size-4" /></a></div>}
         </div>
         <div className="mt-12 grid grid-cols-2 overflow-hidden rounded-3xl border border-border bg-card md:grid-cols-4">
           {[
@@ -141,14 +142,14 @@ function PlaceDetailsPage() {
               icon: Footprints,
               label: t("distance"),
               value:
-                place.distanceKm > 0
+                place.distanceKm !== null && place.distanceKm > 0
                   ? `${place.distanceKm.toLocaleString(language === "ka" ? "ka-GE" : "en-US")} ${language === "ka" ? "კმ" : "km"}`
                   : language === "ka"
-                    ? "ქალაქში"
-                    : "In town",
+                    ? (place.distanceKm === null ? "დაუზუსტებელია" : "ქალაქში")
+                    : (place.distanceKm === null ? "Not confirmed" : "In town"),
             },
             { icon: Clock3, label: t("duration"), value: local(place.duration) },
-            { icon: Mountain, label: t("difficulty"), value: t(place.difficulty) },
+            { icon: Mountain, label: t("difficulty"), value: place.difficulty ? t(place.difficulty) : (language === "ka" ? "დაუზუსტებელია" : "Not confirmed") },
             { icon: CalendarDays, label: t("season"), value: local(place.season) },
           ].map((fact, index) => (
             <div
@@ -165,6 +166,8 @@ function PlaceDetailsPage() {
         </div>
       </section>
 
+      {place.historyStages && <section className="mx-auto max-w-[1440px] px-5 pb-12 sm:px-8 lg:px-12"><HistoricalStages key={place.slug} stages={place.historyStages} sourceUrl={place.sourceUrl} /></section>}
+
       <section className="border-y border-border/70 bg-card/55">
         <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:px-12 lg:py-24">
           <div>
@@ -174,8 +177,8 @@ function PlaceDetailsPage() {
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold text-primary">
                 {language === "ka"
-                  ? "გზა, რომელიც ადგილს აცოცხლებს"
-                  : "The journey brings the place to life"}
+                  ? "აღწერა"
+                  : "Description"}
               </h2>
               <p className="mt-5 text-base leading-8 text-muted-foreground">
                 {local(place.description)}
@@ -186,11 +189,11 @@ function PlaceDetailsPage() {
                 02 · {t("story")}
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold text-primary">
-                {language === "ka" ? "უფრო ღრმად" : "A closer look"}
+                {language === "ka" ? "წყარო და ისტორია" : "Source and history"}
               </h2>
               <p className="mt-5 text-base leading-8 text-muted-foreground">{local(place.story)}</p>
             </div>
-            <div className="mt-12 border-t border-border pt-12">
+            {place.highlights.length > 0 && <div className="mt-12 border-t border-border pt-12">
               <h2 className="font-display text-3xl font-semibold text-primary">
                 {t("highlights")}
               </h2>
@@ -207,7 +210,7 @@ function PlaceDetailsPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div>}
           </div>
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-[1.75rem] bg-primary p-7 text-primary-foreground">
@@ -223,7 +226,7 @@ function PlaceDetailsPage() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div>}
             <div className="rounded-[1.75rem] border border-border bg-card p-7">
               <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
                 {t("startPoint")}
@@ -241,7 +244,7 @@ function PlaceDetailsPage() {
                   rel="noreferrer"
                   className="flex items-center justify-between gap-4 text-sm font-semibold text-primary hover:underline"
                 >
-                  <span>{t("officialInfo")}</span>
+                  <span>{t("source")}</span>
                   <ExternalLink className="size-4 shrink-0" />
                 </a>
                 <a
@@ -263,7 +266,7 @@ function PlaceDetailsPage() {
       <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="flex items-end justify-between gap-5">
           <h2 className="font-display text-3xl font-semibold text-primary sm:text-4xl">
-            {language === "ka" ? "შემდეგი აღმოჩენა" : "Keep discovering"}
+            {language === "ka" ? "სხვა ადგილები" : "Other places"}
           </h2>
           <Link
             to="/places"

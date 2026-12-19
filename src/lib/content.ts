@@ -2474,3 +2474,14 @@ export const traditions = [
     },
   },
 ] satisfies { name: Localized; timing: Localized; description: Localized }[];
+
+export function filterPlaces(search: { q?: string | undefined; category?: string | undefined; duration?: string | undefined; village?: string | undefined }) {
+  const q = (search.q ?? "").trim().toLocaleLowerCase();
+  return places.filter((place) => {
+    const text = [place.name, place.summary, place.location, place.settlement].map((value) => value ? `${value.ka} ${value.en}` : "").join(" ").toLocaleLowerCase();
+    const category = !search.category || search.category === "all" || place.category === search.category;
+    const village = !search.village || place.settlement?.ka === search.village;
+    const duration = !search.duration || search.duration === "all" || (place.visitHours !== null && ((search.duration === "short" && place.visitHours <= 2) || (search.duration === "day" && !place.days && place.visitHours > 2) || (search.duration === "multi" && Boolean(place.days))));
+    return (!q || text.includes(q)) && category && village && duration;
+  });
+}

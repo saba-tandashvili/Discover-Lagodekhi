@@ -45,7 +45,7 @@ export const Route = createFileRoute("/planner")({
         content:
           "აირჩიე ლაგოდეხის ადგილები, დაალაგე საკუთარი მარშრუტი, გააზიარე ბმული ან შეინახე PDF-ად.",
       },
-      { property: "og:title", content: "შექმენი შენი ლაგოდეხის მარშრუტი" },
+      { property: "og:title", content: "დაგეგმე მარშრუტის მარშრუტი" },
       {
         property: "og:description",
         content: "ინტერაქტიული ტურისტული გეგმა ადგილების, დროისა და მანძილის შეფასებით.",
@@ -114,10 +114,10 @@ function PlannerPage() {
         <div className="mx-auto grid max-w-[1440px] gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12 lg:py-20">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-              {language === "ka" ? "ინტერაქტიული დღის წესრიგი" : "Interactive itinerary"}
+              {language === "ka" ? "მარშრუტის დაგეგმვა" : "Route planning"}
             </p>
             <h1 className="mt-4 max-w-3xl font-display text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-              {language === "ka" ? "შექმენი შენი ლაგოდეხი" : "Create your Lagodekhi"}
+              {language === "ka" ? "დაგეგმე მარშრუტი" : "Plan your route"}
             </h1>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-primary-foreground/65">
               {language === "ka"
@@ -163,12 +163,12 @@ function PlannerPage() {
                   className={`overflow-hidden rounded-3xl border bg-card transition-colors ${selected ? "border-primary/45" : "border-border"}`}
                 >
                   <div className="flex gap-4 p-4">
-                    <img
+                    {place.image ? <img
                       src={place.image}
                       alt=""
                       className="size-24 shrink-0 rounded-2xl object-cover sm:size-28"
                       loading="lazy"
-                    />
+                    /> : <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-secondary text-primary"><Map className="size-6" /></div>}
                     <div className="min-w-0 flex-1 py-1">
                       <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-accent">
                         {local(place.eyebrow)}
@@ -178,7 +178,7 @@ function PlannerPage() {
                       </h3>
                       <p className="mt-2 text-[11px] text-muted-foreground">
                         {local(place.duration)} ·{" "}
-                        {place.distanceKm > 0
+                        {place.distanceKm !== null && place.distanceKm > 0
                           ? `${place.distanceKm} ${language === "ka" ? "კმ" : "km"}`
                           : local(place.location)}
                       </p>
@@ -294,7 +294,7 @@ function PlannerPage() {
                           <Clock3 className="size-3" />
                           {local(place.duration)}
                         </span>
-                        {place.distanceKm > 0 && (
+                        {place.distanceKm !== null && place.distanceKm > 0 && (
                           <span className="inline-flex items-center gap-1">
                             <Footprints className="size-3" />
                             {place.distanceKm} {language === "ka" ? "კმ" : "km"}
@@ -342,7 +342,7 @@ function PlannerPage() {
                   <RouteIcon className="size-6" />
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-semibold text-primary">
-                  {language === "ka" ? "პირველი გაჩერება გელოდება" : "Your first stop awaits"}
+                  {language === "ka" ? "მარშრუტი ცარიელია" : "Your route is empty"}
                 </h3>
                 <p className="mx-auto mt-3 max-w-xs text-xs leading-6 text-muted-foreground">
                   {language === "ka"
@@ -351,6 +351,8 @@ function PlannerPage() {
                 </p>
               </div>
             )}
+
+            {totals.incomplete && <p role="status" className="mx-5 mb-5 rounded-2xl border border-border bg-secondary p-4 text-xs leading-6 text-primary">{language === "ka" ? "სრული დრო და მანძილი უცნობია: ზოგი ძეგლის მონაცემები დაუზუსტებელია. რიცხვებში მხოლოდ ცნობილი მონაცემებია შეჯამებული; ისინი სრული გეგმის ხანგრძლივობას არ აჩვენებს." : "Full distance and duration are unknown: some monument data is not confirmed. Numbers include only known data, not the duration of the complete itinerary."}</p>}
 
             {totals.includesMultiDay && (
               <div className="mx-5 mb-5 rounded-2xl bg-secondary p-4 sm:mx-7 sm:mb-7">
