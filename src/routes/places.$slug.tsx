@@ -226,7 +226,7 @@ function PlaceDetailsPage() {
                   </li>
                 ))}
               </ul>
-            </div>}
+            </div>
             <div className="rounded-[1.75rem] border border-border bg-card p-7">
               <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
                 {t("startPoint")}
