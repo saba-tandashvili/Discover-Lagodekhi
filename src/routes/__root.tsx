@@ -24,13 +24,12 @@ function NotFoundComponent() {
       <div className="max-w-lg text-center">
         <p className="font-display text-8xl font-semibold text-primary/20">404</p>
         <h1 className="mt-3 font-display text-3xl font-semibold text-primary">
-          ეს ბილიკი ვერ მოიძებნა
+          გვერდი ვერ მოიძებნა
         </h1>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
-          შესაძლოა, გვერდის მისამართი შეცვლილია. დავუბრუნდეთ მთავარს და ახალი მარშრუტი ერთად
-          შევადგინოთ.
+          შეამოწმე მისამართი ან დაბრუნდი მთავარ გვერდზე.
           <br />
-          <span lang="en">This trail could not be found. Let’s return home.</span>
+          <span lang="en">Page not found. Check the address or return to the home page.</span>
         </p>
         <Link
           to="/"

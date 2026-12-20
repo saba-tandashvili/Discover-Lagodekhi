@@ -69,7 +69,7 @@ export function BeforeAfter() {
       <figcaption className="mt-4 text-xs leading-5 text-muted-foreground">
         {language === "ka"
           ? "აირჩიე ძველი ხედი ან გადააწიე გამყოფი. ფოტოები სხვადასხვა ადგილიდანაა გადაღებული; ეს არ არის ერთი ადგილის აღდგენილი ძველი სახე."
-          : "Drag the divider. The photographs show different periods and viewpoints; this compares time and environment rather than recreating an identical frame."}
+          : "Choose a view or drag the divider. The photographs were taken at different locations; they do not reconstruct the past appearance of a single site."}
       </figcaption>
     </figure>
   );

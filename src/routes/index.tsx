@@ -46,7 +46,7 @@ function HomePage() {
     {
       icon: Leaf,
       key: "nature",
-      title: language === "ka" ? "გაიგზავნე ტყეში" : "Into the forest",
+      title: language === "ka" ? "ბუნებრივი სანახაობები" : "Natural sights",
       text:
         language === "ka"
           ? "ჩანჩქერები, მდინარის ხეობები და ალპური ტბები — მსუბუქი სიარულიდან სამდღიან ლაშქრობამდე."
@@ -55,20 +55,20 @@ function HomePage() {
     {
       icon: Landmark,
       key: "history",
-      title: language === "ka" ? "გაჰყევი ისტორიას" : "Follow the history",
+      title: language === "ka" ? "ისტორიული ძეგლები" : "Historic monuments",
       text:
         language === "ka"
-          ? "ჰერეთის კვალი, შუასაუკუნეების ციხე-სიმაგრეები და ადგილობრივი მუზეუმის ნივთები."
+          ? "ჰერეთის კვალი, შუა საუკუნეების ციხე-სიმაგრეები და ადგილობრივი მუზეუმის ნივთები."
           : "Traces of Hereti, medieval fortresses and objects held by the local museum.",
     },
     {
       icon: BookOpen,
       key: "culture",
-      title: language === "ka" ? "გაიცანი ტრადიციები" : "Meet living traditions",
+      title: language === "ka" ? "გაიცანი ტრადიციები" : "Local traditions",
       text:
         language === "ka"
-          ? "დღესასწაულები, სუფრის წესები და მოთხრობები, რომლებიც დღესაც ცოცხლობენ."
-          : "Festivals, table customs and stories that remain part of everyday life.",
+          ? "ადგილობრივი დღესასწაულები და კულტურული ღონისძიებები."
+          : "Local celebrations and cultural events.",
     },
   ];
   return (
@@ -87,26 +87,26 @@ function HomePage() {
             <h1 className="max-w-[750px] font-display text-[clamp(3.1rem,6.1vw,6.3rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-primary">
               {language === "ka" ? (
                 <>
-                  სადაც ტყე
+                  აღმოაჩინე
                   <br />
-                  <span className="italic text-primary/65">ისტორიას</span>
+                  <span className="italic text-primary/65">ლაგოდეხი</span>
                   <br />
-                  იმახსოვრებს
+                  და სოფლები
                 </>
               ) : (
                 <>
-                  Where the forest
+                  Discover
                   <br />
-                  <span className="italic text-primary/65">remembers</span>
+                  <span className="italic text-primary/65">Lagodekhi</span>
                   <br />
-                  its stories
+                  and its villages
                 </>
               )}
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
               {language === "ka"
-                ? "აღმოაჩინე ლაგოდეხი ბილიკებზე, ნაგებობებში და ადამიანების მოთხრობებში. შეადარე წარსული და აწმყო, აირჩიე ადგილები და შექმენი შენი მარშრუტი."
-                : "Discover Lagodekhi through its trails, monuments and people’s stories. Compare past and present, choose your places and shape your own route."}
+                ? "გაეცანი ლაგოდეხისა და მისი სოფლების სანახაობებს. ნახე ისტორიული ცნობები, აირჩიე ადგილები და დაგეგმე მარშრუტი."
+                : "Explore sights in Lagodekhi and its villages. Read historical accounts, choose places and plan a route."}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -119,7 +119,7 @@ function HomePage() {
                 to="/history"
                 className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-primary/25 px-7 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
               >
-                {language === "ka" ? "წარსულში მოგზაურობა" : "Travel into the past"}{" "}
+                {language === "ka" ? "ისტორიის ნახვა" : "View history"}{" "}
                 <ArrowUpRight className="size-4" />
               </Link>
             </div>
@@ -130,7 +130,7 @@ function HomePage() {
               <span className="grid size-9 place-items-center rounded-full border border-border">
                 <ArrowDown className="size-4" />
               </span>
-              {language === "ka" ? "ქვემოთ, აღმოჩენებისკენ" : "Scroll to discover"}
+              {language === "ka" ? "სანახაობების ნახვა" : "View sights"}
             </a>
           </div>
 
@@ -150,7 +150,7 @@ function HomePage() {
               <div className="absolute inset-0 bg-linear-to-t from-primary/65 via-transparent to-transparent" />
               <div className="absolute inset-x-7 bottom-7 text-primary-foreground sm:inset-x-9 sm:bottom-9">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-foreground/70">
-                  {language === "ka" ? "დღის აღმოჩენა" : "Today’s discovery"}
+                  {language === "ka" ? "ნინოსხევის ბილიკი" : "Ninoskhevi trail"}
                 </p>
                 <p className="mt-2 font-display text-2xl font-semibold">
                   {language === "ka" ? "ნინოსხევის ჩანჩქერი" : "Ninoskhevi Waterfall"}
@@ -164,7 +164,7 @@ function HomePage() {
               <div className="flex items-center gap-2 text-primary">
                 <RouteIcon className="size-5" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.16em]">
-                  {language === "ka" ? "შენი რიტმი" : "Your pace"}
+                  {language === "ka" ? "მარშრუტის ხანგრძლივობა" : "Route duration"}
                 </span>
               </div>
               <p className="mt-2 font-display text-lg font-semibold leading-6 text-primary">
@@ -172,8 +172,8 @@ function HomePage() {
               </p>
               <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
                 {language === "ka"
-                  ? "მარშრუტი შენს ინტერესებს მოერგება."
-                  : "Shape the journey around your interests."}
+                  ? "აირჩიე შენთვის შესაფერისი ბილიკი."
+                  : "Choose a trail that suits your plans."}
               </p>
             </div>
           </div>
@@ -208,13 +208,13 @@ function HomePage() {
               {language === "ka" ? "აირჩიე მიმართულება" : "Choose your direction"}
             </p>
             <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-5xl">
-              {language === "ka" ? "როგორია შენი ლაგოდეხი?" : "What is your Lagodekhi?"}
+              {language === "ka" ? "აირჩიე სანახაობები" : "Choose places to visit"}
             </h2>
           </div>
           <p className="max-w-2xl self-end text-base leading-8 text-muted-foreground">
             {language === "ka"
-              ? "ზოგი აქ ჩანჩქერის ხმისთვის მოდის, ზოგი — ქვის კედლების მოთხრობებისთვის. აირჩიე რას გრძნობ, დანარჩენს ერთად დავგეგმავთ."
-              : "Some come for the sound of waterfalls, others for stories held in stone. Choose what draws you in; we’ll help with the rest."}
+              ? "მოძებნე ბუნებრივი სანახაობები, ისტორიული ძეგლები და კულტურული სივრცეები. გამოიყენე კატეგორიისა და დასახლების ფილტრები."
+              : "Find natural sights, historic monuments and cultural sites. Filter by category and settlement."}
           </p>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -265,7 +265,7 @@ function HomePage() {
                 {language === "ka" ? "პირველი გაჩერებები" : "First stops"}
               </p>
               <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight text-primary sm:text-5xl">
-                {language === "ka" ? "ლაგოდეხი, რომლითაც დაიწყება" : "Begin your Lagodekhi"}
+                {language === "ka" ? "პოპულარული მარშრუტები" : "Popular routes"}
               </h2>
             </div>
             <Link
@@ -287,15 +287,15 @@ function HomePage() {
       <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-12 lg:py-28">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-            {language === "ka" ? "დროის ფენები" : "Layers of time"}
+            {language === "ka" ? "ფოტოების შედარება" : "Photograph comparison"}
           </p>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-5xl">
-            {language === "ka" ? "ერთი მხარე. სხვადასხვა დრო." : "One place. Different times."}
+            {language === "ka" ? "არქივული და თანამედროვე ფოტოები" : "Archival and modern photographs"}
           </h2>
           <p className="mt-6 text-base leading-8 text-muted-foreground">
             {language === "ka"
-              ? "1934 წლის არქივული კადრი თანამედროვე ტყის ხედს ეჯახება. გადააწიე გამყოფი და დააკვირდი, როგორ იცვლება ჩვენი ხედვა იმ სივრცისა, რომელსაც თაობები იცავენ."
-              : "An archival frame from 1934 meets a contemporary forest view. Drag the divider and consider how we see the place generations have protected."}
+              ? "ნახე ნაკრძალის 1934 წლის ფოტო და თანამედროვე ტყის ხედი. ფოტოები სხვადასხვა ადგილიდანაა გადაღებული და ერთი ძეგლის ცვლილებას არ ასახავს."
+              : "View a 1934 photograph of the reserve and a modern forest image. They show different locations, not changes to a single monument."}
           </p>
           <Link
             to="/history"
@@ -315,17 +315,17 @@ function HomePage() {
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-                {language === "ka" ? "ცოცხალი მემკვიდრეობა" : "Living heritage"}
+                {language === "ka" ? "ადგილობრივი ტრადიციები" : "Local traditions"}
               </p>
               <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
                 {language === "ka"
-                  ? "კალენდარი, რომელიც თაობებს აერთიანებს"
-                  : "A calendar that connects generations"}
+                  ? "დღესასწაულები მუნიციპალიტეტში"
+                  : "Municipal celebrations"}
               </h2>
               <p className="mt-6 max-w-lg text-sm leading-7 text-primary-foreground/70">
                 {language === "ka"
-                  ? "ადგილობრივი დღესასწაულები ისტორიას სახელებში, სიმღერაში, სპორტში, სუფრასა და საერთო ხსოვნაში აგრძელებს."
-                  : "Local celebrations carry history through names, song, sport, shared tables and collective memory."}
+                  ? "გაეცანი ადგილობრივ დღესასწაულებს. მიმდინარე თარიღები და პროგრამა მუნიციპალიტეტში გადაამოწმე."
+                  : "Learn about local celebrations. Confirm current dates and programmes with the municipality."}
               </p>
               <Link
                 to="/history"
@@ -368,12 +368,12 @@ function HomePage() {
             <Map className="size-6" />
           </span>
           <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-accent">
-            {language === "ka" ? "ახლა შენი ჯგუფია" : "Now it’s your turn"}
+            {language === "ka" ? "მარშრუტის დაგეგმვა" : "Route planning"}
           </p>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-6xl">
             {language === "ka"
-              ? "შენი მარშრუტი იწყება ერთი ადგილით"
-              : "Your route starts with one place"}
+              ? "შექმენი საკუთარი მარშრუტი"
+              : "Create your route"}
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground">
             {language === "ka"

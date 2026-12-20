@@ -47,15 +47,16 @@ export const archiveImage =
 export const places: Place[] = [
   {
     slug: "ninoskhevi-waterfall",
+    settlement: { ka: "გურგენიანი", en: "Gurgeniani" },
     name: { ka: "ნინოსხევის ჩანჩქერი", en: "Ninoskhevi Waterfall" },
     eyebrow: { ka: "დიდი ჩანჩქერი • 40 მ", en: "The Great Waterfall • 40 m" },
     summary: {
       ka: "40-მეტრიანი ჩანჩქერი ნინოსხევის ხეობაში. ბილიკი გურგენიანის საინფორმაციო ცენტრიდან იწყება.",
-      en: "A narrow riverside path leads past giant stones and relict plants to a striking 40-metre waterfall.",
+      en: "A 40-metre waterfall in the Ninoskhevi gorge. The trail starts at the Gurgeniani Information Centre.",
     },
     description: {
       ka: "ბილიკი გურგენიანის საინფორმაციო ცენტრიდან მდინარე ნინოსხევის ხეობას მიჰყვება. მარშრუტზე მცირე ჩანჩქერები და ფართოფოთლოვანი ტყეა.",
-      en: "The Ninoskhevi trail begins at the Gurgeniani Information Centre and follows the river gorge. Small cascades, forest sounds and cool air accompany you towards the Great Waterfall.",
+      en: "The trail starts at the Gurgeniani Information Centre and follows the Ninoskhevi River through broadleaf forest and past small waterfalls.",
     },
     story: {
       ka: "ხეობა რელიქტური ფლორით გამოირჩევა. ოფიციალური ბილიკის აღწერა ლაგოდეხის იშვიათ მცენარეებს ახსენებს. ჩანჩქერის სიმაღლე დაახლოებით 40 მეტრია.",
@@ -100,14 +101,15 @@ export const places: Place[] = [
   },
   {
     slug: "rocho-waterfall",
+    settlement: { ka: "ლაგოდეხი", en: "Lagodekhi" },
     name: { ka: "როჭოს ჩანჩქერი", en: "Rocho Waterfall" },
     eyebrow: { ka: "შრომისხევის ხეობა • 6 მ", en: "Shromiskhevi gorge • 6 m" },
     summary: {
       ka: "6-მეტრიანი ჩანჩქერი შრომისხევის ხეობაში. მარშრუტი ვიზიტორთა ცენტრიდან იწყება.",
-      en: "A forest walk through the Shroma valley combines a river crossing, mossy rocks and a compact, powerful cascade.",
+      en: "A six-metre waterfall in the Shromiskhevi gorge. The trail starts at the visitor centre.",
     },
     description: {
-      ka: "ბილიკი ვიზიტორთა ცენტრიდან შრომისხევის მიმართულებით გადის. ჯაგრცხილის კორომი თანდათან წიფლის შერეულ ტყეში გადადის, გზა კი მდინარესა და ნინიგორის მთის ფერდობს შორის ეშვება.",
+      ka: "ბილიკი ვიზიტორთა ცენტრიდან შრომისხევის მიმართულებით გადის. ჯაგრცხილის კორომი თანდათან წიფლის შერეულ ტყეში გადადის, ბილიკი კი მდინარის გასწვრივ, ნინიგორის მთის ფერდობზე გრძელდება.",
       en: "The trail leaves the visitor centre towards Shromiskhevi. Hornbeam stands give way to mixed beech forest as the path follows the river and the slope of Ninigori mountain.",
     },
     story: {
@@ -147,19 +149,20 @@ export const places: Place[] = [
   },
   {
     slug: "machi-fortress",
+    settlement: { ka: "მაწიმი", en: "Matsimi" },
     name: { ka: "მაჭის ციხე", en: "Machi Fortress" },
     eyebrow: { ka: "ფეოდალური ხანა • ბნელი ხეობა", en: "Medieval heritage • Bneli Kheoba" },
     summary: {
-      ka: "ბნელი ხეობის ტყიდან ამავალი ბილიკი შუასაუკუნეების გალავანს, კარის ეკლესიასა და ნაგებობათა ნანგრევებზე მიგიყვანთ.",
-      en: "Climb from the forests of Bneli Kheoba to medieval walls, a gate church and the remains of a fortified settlement.",
+      ka: "შუა საუკუნეების ციხე მაწიმის მახლობლად. შემორჩენილია გალავანი, კარის ეკლესია და შენობების ნანგრევები.",
+      en: "A medieval fortress near Matsimi. Its walls, court church and building ruins survive.",
     },
     description: {
-      ka: "მარშრუტი სოფელ მაწიმის საინფორმაციო ცენტრიდან იწყება. ბილიკი ბნელ ხეობას კვეთს, წიფლნარს გადის და მთის კალთაზე ადის, სადაც ციხე-სიმაგრის კედლები იშლება.",
+      ka: "მარშრუტი სოფელ მაწიმის საინფორმაციო ცენტრიდან იწყება. ბილიკი ბნელ ხეობას კვეთს, წიფლნარს გაივლის და ციხის კედლებამდე ადის.",
       en: "The route starts at the Matsimi information centre, crosses Bneli Kheoba, passes beech forest and climbs the slope to the fortress walls.",
     },
     story: {
       ka: "მაჭი ფეოდალური ხანის კახეთის მნიშვნელოვან ციხე-სიმაგრედ ითვლება. შემორჩენილია გალავანი, კარის ეკლესია და შენობების ნანგრევები; ოფიციალური აღწერა მიწისქვეშა გასასვლელებსაც ახსენებს.",
-      en: "Machi is described as a notable fortress of feudal Kakheti. Its walls, gate church and building remains survive, while the official description also mentions underground passages.",
+      en: "Machi is described as a notable fortress of feudal Kakheti. Its walls, court church and building remains survive, while the official description also mentions underground passages.",
     },
     category: "history",
     image: images.machi,
@@ -177,7 +180,7 @@ export const places: Place[] = [
     season: { ka: "გაზაფხული • ზაფხული • შემოდგომა", en: "Spring • summer • autumn" },
     start: { ka: "მაწიმის საინფორმაციო ცენტრი", en: "Matsimi Information Centre" },
     highlights: [
-      { ka: "შუასაუკუნეების გალავანი და კარის ეკლესია", en: "Medieval walls and a gate church" },
+      { ka: "შუასაუკუნეების გალავანი და კარის ეკლესია", en: "Medieval walls and a court church" },
       { ka: "ბნელი ხეობის ტყის გავლა", en: "A walk through Bneli Kheoba forest" },
       { ka: "10,5 კმ საფეხმავლო მარშრუტი", en: "A 10.5 km hiking route" },
     ],
@@ -197,15 +200,16 @@ export const places: Place[] = [
   },
   {
     slug: "black-rock-lake",
+    settlement: { ka: "ლაგოდეხი", en: "Lagodekhi" },
     name: { ka: "შავი კლდის ტბა", en: "Black Rock Lake" },
     eyebrow: { ka: "სამდღიანი მარშრუტი • ალპური ზონა", en: "Three-day route • alpine zone" },
     summary: {
-      ka: "ტყიდან სუბალპურ და ალპურ მდელოებამდე ამავალი სამდღიანი მარშრუტი კავკასიონის ხედებითა და მყინვარული ტბით.",
-      en: "A three-day journey from forest to subalpine and alpine meadows, ending at a glacial lake beneath the Caucasus ridge.",
+      ka: "48-კილომეტრიანი, სამდღიანი მარშრუტი შავი კლდის ტბისკენ, ტყის, სუბალპური და ალპური ზონების გავლით.",
+      en: "A 48-kilometre, three-day route to Black Rock Lake through forest, subalpine and alpine zones.",
     },
     description: {
       ka: "სამდღიანი მარშრუტი დაცული ტერიტორიების ადმინისტრაციიდან იწყება. ბილიკი მეტეოს თავშესაფარს გაივლის და სუბალპურ და ალპურ ზონებში გრძელდება.",
-      en: "This is Lagodekhi’s most expansive trekking experience. The route begins at the protected areas administration, passes the Meteo shelter and enters the alpine zone on day two.",
+      en: "The route starts at the protected areas administration, passes the Meteo shelter and continues through subalpine and alpine zones.",
     },
     story: {
       ka: "მარშრუტი 400-დან 3 500 მეტრამდე სიმაღლის ცვლილებას მოიცავს. გზად შეგხვდებათ წიფლნარი, სუბალპური პარკული ტყე, მცირე ტბები და ჭაობები. საჭიროა წინასწარი რეგისტრაცია და პირადობის დოკუმენტის ასლი.",
@@ -223,7 +227,7 @@ export const places: Place[] = [
     distanceKm: 48,
     visitHours: 24,
     days: 3,
-    difficulty: "challenging",
+    difficulty: "moderate",
     duration: { ka: "3 დღე", en: "3 days" },
     location: { ka: "ლაგოდეხის დაცული ტერიტორიები", en: "Lagodekhi Protected Areas" },
     season: { ka: "ივნისი–ოქტომბერი", en: "June–October" },
@@ -249,6 +253,7 @@ export const places: Place[] = [
   },
   {
     slug: "local-history-museum",
+    settlement: { ka: "ლაგოდეხი", en: "Lagodekhi" },
     name: { ka: "ლაგოდეხის მხარეთმცოდნეობის მუზეუმი", en: "Lagodekhi Local History Museum" },
     eyebrow: { ka: "არქეოლოგია • ეთნოგრაფია", en: "Archaeology • ethnography" },
     summary: {
@@ -271,10 +276,10 @@ export const places: Place[] = [
     },
     credit: "G.N. · CC BY-SA 3.0",
     creditUrl: "https://commons.wikimedia.org/wiki/File:Lagodekhi_(G.N._2009).jpg",
-    distanceKm: 0,
-    visitHours: 1.5,
-    difficulty: "easy",
-    duration: { ka: "1–1,5 საათი", en: "1–1.5 hours" },
+    distanceKm: null,
+    visitHours: null,
+    difficulty: null,
+    duration: { ka: "დაუზუსტებელია", en: "Not confirmed" },
     location: { ka: "ვაშლოვანის ქუჩა 12, ლაგოდეხი", en: "12 Vashlovani Street, Lagodekhi" },
     season: { ka: "მთელი წელი", en: "All year" },
     start: { ka: "მუზეუმის მთავარი შესასვლელი", en: "Museum main entrance" },
@@ -289,8 +294,8 @@ export const places: Place[] = [
         en: "Confirm current opening hours before your visit.",
       },
       {
-        ka: "დაგეგმეთ მშვიდი 1–1,5 საათი კოლექციების სანახავად.",
-        en: "Allow a relaxed 1–1.5 hours for the collections.",
+        ka: "მონახულების ხანგრძლივობა მუზეუმში დააზუსტეთ.",
+        en: "Ask the museum about the time needed to visit the collections.",
       },
     ],
     mapUrl: "https://www.openstreetmap.org/search?query=Vashlovani%2012%20Lagodekhi",
@@ -298,15 +303,16 @@ export const places: Place[] = [
   },
   {
     slug: "nature-interpretation-path",
+    settlement: { ka: "ლაგოდეხი", en: "Lagodekhi" },
     name: { ka: "ბუნების საგანმანათლებლო ბილიკი", en: "Nature Interpretation Path" },
     eyebrow: { ka: "ოჯახური • 600 მ", en: "Family-friendly • 600 m" },
     summary: {
       ka: "600-მეტრიანი საგანმანათლებლო ბილიკი ვიზიტორთა ცენტრის ეზოში.",
-      en: "A short educational walk in the visitor centre grounds, designed for young explorers and a first encounter with the reserve.",
+      en: "A 600-metre educational trail in the visitor centre grounds, with interactive stations designed especially for children.",
     },
     description: {
-      ka: "600-მეტრიანი ბილიკი ლაგოდეხის დაცული ტერიტორიების ადმინისტრაციის ეზოშია განთავსებული. ის მცირე დროში აძლევს ბუნების დაცვისა და ადგილობრივი ეკოსისტემის გაცნობის საშუალებას.",
-      en: "This 600-metre path sits in the protected areas administration grounds. It offers a compact introduction to nature conservation and the local ecosystem.",
+      ka: "600-მეტრიანი ბილიკი ლაგოდეხის დაცული ტერიტორიების ადმინისტრაციის ეზოშია განთავსებული. ბილიკზე ბუნების გასაცნობად 12 ინტერაქტიული სადგურია მოწყობილი.",
+      en: "This 600-metre path sits in the protected areas administration grounds. It has 12 interactive stations introducing nature conservation and the local ecosystem.",
     },
     story: {
       ka: "ბილიკი განსაკუთრებით ბავშვებზეა გათვლილი. სტუმრობასთან ერთად ვიზიტორთა ცენტრში მიიღებთ ინფორმაციას ხუთი მონიშნული მარშრუტის, უსაფრთხოების წესებისა და შესაძლო სერვისების შესახებ.",
@@ -321,9 +327,9 @@ export const places: Place[] = [
     credit: "Aleksey Muhranoff · CC BY-SA 3.0",
     creditUrl: "https://commons.wikimedia.org/wiki/File:Lagodekhi_National_Park._Forest.jpg",
     distanceKm: 0.6,
-    visitHours: 1,
-    difficulty: "easy",
-    duration: { ka: "დაახლოებით 1 საათი", en: "Around 1 hour" },
+    visitHours: null,
+    difficulty: null,
+    duration: { ka: "დაუზუსტებელია", en: "Not confirmed" },
     location: { ka: "ვაშლოვანის ქუჩა 197, ლაგოდეხი", en: "197 Vashlovani Street, Lagodekhi" },
     season: { ka: "მთელი წელი", en: "All year" },
     start: { ka: "დაცული ტერიტორიების ვიზიტორთა ცენტრი", en: "Protected Areas Visitor Centre" },
@@ -408,7 +414,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.862212&mlon=46.145287#map=16/41.862212/46.145287",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=24",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -436,7 +442,7 @@ export const places: Place[] = [
   "slug": "gurgeniani-castle-house",
   "name": {
     "ka": "გურგენიანის ციხე-სახლი",
-    "en": "Gurgeniani Castle-house"
+    "en": "Gurgeniani Castle House"
   },
   "eyebrow": {
     "ka": "გურგენიანი",
@@ -493,7 +499,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.852439&mlon=46.204171#map=16/41.852439/46.204171",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=24",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -578,7 +584,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.852550&mlon=46.203820#map=16/41.852550/46.203820",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=25",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -613,12 +619,12 @@ export const places: Place[] = [
     "en": "Vardisubani"
   },
   "summary": {
-    "ka": "XVI–XVII საუკუნეების დარბაზული ეკლესია.",
+    "ka": "გვიანი შუა საუკუნეების დარბაზული ეკლესია.",
     "en": "A hall church dating to the 16th–17th centuries."
   },
   "description": {
-    "ka": "ეკლესია ქვითაა ნაგები. დასავლეთით მინაშენი ჰქონდა, რომელიც 2021 წლის აღწერის მიხედვით დანგრეულია.",
-    "en": "The church is built of stone. The 2021 description records a ruined western annex."
+    "ka": "ეკლესია ნატეხი და რიყის ქვითა და აგურითაა ნაგები. კვლევა მას გვიან შუა საუკუნეებს მიაკუთვნებს, დასავლეთის მინაშენს კი სავარაუდოდ XVI–XVII საუკუნეებით ათარიღებს. 2021 წლის აღწერაში ეკლესია ძლიერ დაზიანებულია.",
+    "en": "The church is built of rubble stone, river stone and brick. The study dates it to the late Middle Ages and tentatively dates its western annex to the 16th–17th centuries. The 2021 description records severe damage."
   },
   "story": {
     "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 26.",
@@ -663,7 +669,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.765912&mlon=46.149052#map=16/41.765912/46.149052",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=26",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -671,8 +677,8 @@ export const places: Place[] = [
         "en": "Historical record"
       },
       "text": {
-        "ka": "ეკლესია ქვითაა ნაგები. დასავლეთით მინაშენი ჰქონდა, რომელიც 2021 წლის აღწერის მიხედვით დანგრეულია.",
-        "en": "The church is built of stone. The 2021 description records a ruined western annex."
+        "ka": "ეკლესია ნატეხი და რიყის ქვითა და აგურითაა ნაგები. კვლევა მას გვიან შუა საუკუნეებს მიაკუთვნებს, დასავლეთის მინაშენს კი სავარაუდოდ XVI–XVII საუკუნეებით ათარიღებს. 2021 წლის აღწერაში ეკლესია ძლიერ დაზიანებულია.",
+        "en": "The church is built of rubble stone, river stone and brick. The study dates it to the late Middle Ages and tentatively dates its western annex to the 16th–17th centuries. The 2021 description records severe damage."
       }
     },
     {
@@ -748,7 +754,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.77124986&mlon=46.1467582#map=16/41.77124986/46.1467582",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=26",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -787,8 +793,8 @@ export const places: Place[] = [
     "en": "A monastic complex on the Tela ridge."
   },
   "description": {
-    "ka": "კომპლექსში ადრეული შუა საუკუნეების ბაზილიკა და მცირე ეკლესია შედიოდა. ბაზილიკა ალექსანდრე II-მ და დედოფალმა თინათინმა 1580–1594 წლებში აღადგინეს. 2021 წლის აღწერაში კომპლექსი ნანგრევებადაა შემორჩენილი.",
-    "en": "The complex included an early medieval basilica and a small church. Alexander II and Queen Tinatin restored the basilica in 1580–1594. The 2021 publication records ruins."
+    "ka": "კომპლექსში ადრეული შუა საუკუნეების ბაზილიკა და მცირე ეკლესია შედიოდა. ბაზილიკა ალექსანდრე II-მ და დედოფალმა თინათინმა 1574–1594 წლებში აღადგინეს. 2021 წლის აღწერაში კომპლექსი ნანგრევებადაა შემორჩენილი.",
+    "en": "The complex included an early medieval basilica and a small church. Alexander II and Queen Tinatin restored the basilica in 1574–1594. The 2021 publication records ruins."
   },
   "story": {
     "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 28.",
@@ -833,7 +839,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.814522&mlon=46.156185#map=16/41.814522/46.156185",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=28",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -841,8 +847,8 @@ export const places: Place[] = [
         "en": "Historical record"
       },
       "text": {
-        "ka": "კომპლექსში ადრეული შუა საუკუნეების ბაზილიკა და მცირე ეკლესია შედიოდა. ბაზილიკა ალექსანდრე II-მ და დედოფალმა თინათინმა 1580–1594 წლებში აღადგინეს. 2021 წლის აღწერაში კომპლექსი ნანგრევებადაა შემორჩენილი.",
-        "en": "The complex included an early medieval basilica and a small church. Alexander II and Queen Tinatin restored the basilica in 1580–1594. The 2021 publication records ruins."
+        "ka": "კომპლექსში ადრეული შუა საუკუნეების ბაზილიკა და მცირე ეკლესია შედიოდა. ბაზილიკა ალექსანდრე II-მ და დედოფალმა თინათინმა 1574–1594 წლებში აღადგინეს. 2021 წლის აღწერაში კომპლექსი ნანგრევებადაა შემორჩენილი.",
+        "en": "The complex included an early medieval basilica and a small church. Alexander II and Queen Tinatin restored the basilica in 1574–1594. The 2021 publication records ruins."
       }
     },
     {
@@ -918,7 +924,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.817140&mlon=46.148240#map=16/41.817140/46.148240",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=30",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1003,7 +1009,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.845161&mlon=46.127123#map=16/41.845161/46.127123",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=31",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1042,8 +1048,8 @@ export const places: Place[] = [
     "en": "A two-nave basilica on the Kochalo ridge."
   },
   "description": {
-    "ka": "2021 წლის კვლევა თავდაპირველ ნაგებობას VI–VII საუკუნეებით ათარიღებს, განახლებას კი X საუკუნეს უკავშირებს. სამხრეთის შესასვლელთან ასომთავრული წარწერაა აღწერილი.",
-    "en": "The 2021 study dates the original building to the 6th–7th centuries and renovation to the 10th century. An Asomtavruli inscription is recorded at the southern entrance."
+    "ka": "2021 წლის კვლევა ბაზილიკას VI–VII საუკუნეებით ათარიღებს. 2019 წელს სამხრეთის შესასვლელთან XI საუკუნის დასაწყისის ასომთავრული წარწერა აღმოაჩინეს.",
+    "en": "The 2021 study dates the basilica to the 6th–7th centuries. An early 11th-century Asomtavruli inscription was discovered at its southern entrance in 2019."
   },
   "story": {
     "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 35.",
@@ -1088,7 +1094,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.836200&mlon=46.286091#map=16/41.836200/46.286091",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=35",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1096,8 +1102,8 @@ export const places: Place[] = [
         "en": "Historical record"
       },
       "text": {
-        "ka": "2021 წლის კვლევა თავდაპირველ ნაგებობას VI–VII საუკუნეებით ათარიღებს, განახლებას კი X საუკუნეს უკავშირებს. სამხრეთის შესასვლელთან ასომთავრული წარწერაა აღწერილი.",
-        "en": "The 2021 study dates the original building to the 6th–7th centuries and renovation to the 10th century. An Asomtavruli inscription is recorded at the southern entrance."
+        "ka": "2021 წლის კვლევა ბაზილიკას VI–VII საუკუნეებით ათარიღებს. 2019 წელს სამხრეთის შესასვლელთან XI საუკუნის დასაწყისის ასომთავრული წარწერა აღმოაჩინეს.",
+        "en": "The 2021 study dates the basilica to the 6th–7th centuries. An early 11th-century Asomtavruli inscription was discovered at its southern entrance in 2019."
       }
     },
     {
@@ -1127,8 +1133,8 @@ export const places: Place[] = [
     "en": "A church built in the town in the late 19th century."
   },
   "description": {
-    "ka": "სამნავიან ეკლესიას დასავლეთით სამრეკლო აქვს. გასაბჭოების შემდეგ გუმბათი მოანგრიეს, შენობა კი კლუბად და საწყობად გამოიყენებოდა.",
-    "en": "The three-nave church has a western bell tower. After Sovietization its dome was demolished and the building was used as a club and warehouse."
+    "ka": "XIX საუკუნის ბოლოს რომანულ სტილში აგებულ სამნავიან ეკლესიას დასავლეთით სამრეკლო აქვს. გასაბჭოების შემდეგ დეკორატიული გუმბათები მოანგრიეს; შენობას კლუბად და საწყობად იყენებდნენ.",
+    "en": "The late 19th-century Romanesque church has three naves and a western bell tower. After Soviet rule was established, its decorative domes were removed and the building was used as a club and warehouse."
   },
   "story": {
     "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 37.",
@@ -1173,7 +1179,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.82360&mlon=46.27535#map=16/41.82360/46.27535",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=37",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1181,8 +1187,8 @@ export const places: Place[] = [
         "en": "Historical record"
       },
       "text": {
-        "ka": "სამნავიან ეკლესიას დასავლეთით სამრეკლო აქვს. გასაბჭოების შემდეგ გუმბათი მოანგრიეს, შენობა კი კლუბად და საწყობად გამოიყენებოდა.",
-        "en": "The three-nave church has a western bell tower. After Sovietization its dome was demolished and the building was used as a club and warehouse."
+        "ka": "XIX საუკუნის ბოლოს რომანულ სტილში აგებულ სამნავიან ეკლესიას დასავლეთით სამრეკლო აქვს. გასაბჭოების შემდეგ დეკორატიული გუმბათები მოანგრიეს; შენობას კლუბად და საწყობად იყენებდნენ.",
+        "en": "The late 19th-century Romanesque church has three naves and a western bell tower. After Soviet rule was established, its decorative domes were removed and the building was used as a club and warehouse."
       }
     },
     {
@@ -1258,7 +1264,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.819299&mlon=45.953632#map=16/41.819299/45.953632",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=39",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1343,7 +1349,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.796768&mlon=45.967140#map=16/41.796768/45.967140",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=42",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1428,7 +1434,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.775830&mlon=46.303210#map=16/41.775830/46.303210",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=46",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1467,7 +1473,7 @@ export const places: Place[] = [
     "en": "Monastic ruins on the Mskhalgori ridge."
   },
   "description": {
-    "ka": "კომპლექსში ორნავიანი ბაზილიკა, წმინდა გიორგის ეკლესია, მარანი და სამეურნეო ნაგებობები შედიოდა. კვლევა მშენებლობის ეტაპებს VII–XIV საუკუნეებს უკავშირებს. არქეოლოგიური სამუშაოები 2015–2018 წლებში ჩატარდა.",
+    "ka": "კომპლექსში ორნავიანი ბაზილიკა, წმინდა გიორგის ეკლესია, საწნახელი და სამეურნეო ნაგებობები შედიოდა. კვლევა მშენებლობის ეტაპებს VII–XIV საუკუნეებს უკავშირებს. არქეოლოგიური სამუშაოები 2015–2018 წლებში ჩატარდა.",
     "en": "The complex included a two-nave basilica, St George Church, a wine press and domestic buildings. The study places its phases in the 7th–14th centuries. Excavations took place in 2015–2018."
   },
   "story": {
@@ -1513,7 +1519,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.882396&mlon=46.192972#map=16/41.882396/46.192972",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=48",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1521,7 +1527,7 @@ export const places: Place[] = [
         "en": "Historical record"
       },
       "text": {
-        "ka": "კომპლექსში ორნავიანი ბაზილიკა, წმინდა გიორგის ეკლესია, მარანი და სამეურნეო ნაგებობები შედიოდა. კვლევა მშენებლობის ეტაპებს VII–XIV საუკუნეებს უკავშირებს. არქეოლოგიური სამუშაოები 2015–2018 წლებში ჩატარდა.",
+        "ka": "კომპლექსში ორნავიანი ბაზილიკა, წმინდა გიორგის ეკლესია, საწნახელი და სამეურნეო ნაგებობები შედიოდა. კვლევა მშენებლობის ეტაპებს VII–XIV საუკუნეებს უკავშირებს. არქეოლოგიური სამუშაოები 2015–2018 წლებში ჩატარდა.",
         "en": "The complex included a two-nave basilica, St George Church, a wine press and domestic buildings. The study places its phases in the 7th–14th centuries. Excavations took place in 2015–2018."
       }
     },
@@ -1598,7 +1604,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.900140&mlon=46.167140#map=16/41.900140/46.167140",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=52",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1683,7 +1689,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.805716&mlon=46.109014#map=16/41.805716/46.109014",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=53",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1768,7 +1774,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.812604&mlon=45.998499#map=16/41.812604/45.998499",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=54",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1853,7 +1859,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.833894&mlon=46.320708#map=16/41.833894/46.320708",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=55",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -1938,7 +1944,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.753632&mlon=46.117719#map=16/41.753632/46.117719",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=57",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -2023,7 +2029,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.799054&mlon=46.028135#map=16/41.799054/46.028135",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=57",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -2108,7 +2114,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.868071&mlon=46.111523#map=16/41.868071/46.111523",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=59",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -2193,7 +2199,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.844971&mlon=46.256615#map=16/41.844971/46.256615",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=60",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -2232,7 +2238,7 @@ export const places: Place[] = [
     "en": "Ruins of an early medieval church."
   },
   "description": {
-    "ka": "ეკლესია სოფლის სამხრეთით, შრომისხევის მარცხენა მხარეს მდებარეობს. ჩრდილოეთისა და სამხრეთის გალერეები ჰქონდა. 2021 წლის აღწერაში ჩრდილოეთის გალერეა და სხვა ნაწილების კონტურებია შემორჩენილი.",
+    "ka": "ეკლესია სოფლის სამხრეთით, შრომისხევის მარცხენა მხარეს მდებარეობს. ჩრდილოეთისა და სამხრეთის გალერეები ჰქონდა. 2021 წლის აღწერის მიხედვით, შემორჩენილია ჩრდილოეთის გალერეა და სხვა ნაწილების კონტურები.",
     "en": "The church lies south of the village on the left bank of Shromiskhevi. It had northern and southern galleries. The 2021 publication records the northern gallery and outlines of other sections."
   },
   "story": {
@@ -2278,7 +2284,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.775733&mlon=46.228000#map=16/41.775733/46.228000",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=61",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -2286,7 +2292,7 @@ export const places: Place[] = [
         "en": "Historical record"
       },
       "text": {
-        "ka": "ეკლესია სოფლის სამხრეთით, შრომისხევის მარცხენა მხარეს მდებარეობს. ჩრდილოეთისა და სამხრეთის გალერეები ჰქონდა. 2021 წლის აღწერაში ჩრდილოეთის გალერეა და სხვა ნაწილების კონტურებია შემორჩენილი.",
+        "ka": "ეკლესია სოფლის სამხრეთით, შრომისხევის მარცხენა მხარეს მდებარეობს. ჩრდილოეთისა და სამხრეთის გალერეები ჰქონდა. 2021 წლის აღწერის მიხედვით, შემორჩენილია ჩრდილოეთის გალერეა და სხვა ნაწილების კონტურები.",
         "en": "The church lies south of the village on the left bank of Shromiskhevi. It had northern and southern galleries. The 2021 publication records the northern gallery and outlines of other sections."
       }
     },
@@ -2363,7 +2369,7 @@ export const places: Place[] = [
     }
   ],
   "mapUrl": "https://www.openstreetmap.org/?mlat=41.843494&mlon=46.030803#map=16/41.843494/46.030803",
-  "sourceUrl": "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf#page=62",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
   "historyStages": [
     {
       "period": {
@@ -2386,10 +2392,95 @@ export const places: Place[] = [
       }
     }
   ]
-},
+},,
+{
+  "slug": "lagodekhi-fortress",
+  "name": {
+    "ka": "ლაგოდეხის ციხის ნაშთები",
+    "en": "Lagodekhi Fortress Remains"
+  },
+  "eyebrow": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "summary": {
+    "ka": "გვიანი შუა საუკუნეების ციხის ნაშთები ქალაქის ცენტრში.",
+    "en": "Late medieval fortress remains in the town centre."
+  },
+  "description": {
+    "ka": "2021 წლის გამოცემა ქალაქის ცენტრში, კერძო საკარმიდამო ნაკვეთებში შემორჩენილ ციხის ნაშთებს აღწერს. XVII–XVIII საუკუნეებისთვის დამახასიათებელი გალავანი მართკუთხა იყო და კუთხეებში ოთხი კოშკი ჰქონდა. ადრეული ლაკუასტის ციხესთან მისი გაიგივება დაუდასტურებელია.",
+    "en": "The 2021 publication describes fortress remains within private household plots in central Lagodekhi. The rectangular enclosure had four corner towers, a layout characteristic of the 17th–18th centuries. Its identification with the earlier Lakuasti fortress is unconfirmed."
+  },
+  "story": {
+    "ka": "წყარო: ქეთევან დიღმელაშვილი და დავით ყვავაძე, „ლაგოდეხის მუნიციპალიტეტის ისტორიული ძეგლები“, 2021, გვ. 33.",
+    "en": "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 33."
+  },
+  "category": "history",
+  "image": "",
+  "imageAlt": {
+    "ka": "",
+    "en": ""
+  },
+  "credit": "",
+  "creditUrl": "",
+  "distanceKm": null,
+  "visitHours": null,
+  "difficulty": null,
+  "duration": {
+    "ka": "დაუზუსტებელია",
+    "en": "Not confirmed"
+  },
+  "location": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "season": {
+    "ka": "წვდომა წინასწარ დააზუსტეთ",
+    "en": "Confirm access in advance"
+  },
+  "start": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "settlement": {
+    "ka": "ლაგოდეხი",
+    "en": "Lagodekhi"
+  },
+  "highlights": [],
+  "tips": [
+    {
+      "ka": "ნაშთები კერძო ნაკვეთებშია. შესვლამდე მიიღეთ მესაკუთრის თანხმობა; ზუსტი მდებარეობა და წვდომა წინასწარ დააზუსტეთ.",
+      "en": "The remains are on private plots. Obtain the owner’s permission before entering and confirm the exact location and access in advance."
+    }
+  ],
+  "mapUrl": "https://www.openstreetmap.org/search?query=Lagodekhi%20Georgia",
+  "sourceUrl": "https://dspace.nplg.gov.ge/handle/1234/361856",
+  "historyStages": [
+    {
+      "period": {
+        "ka": "ისტორიული აღწერა",
+        "en": "Historical record"
+      },
+      "text": {
+        "ka": "2021 წლის გამოცემა ქალაქის ცენტრში, კერძო საკარმიდამო ნაკვეთებში შემორჩენილ ციხის ნაშთებს აღწერს. XVII–XVIII საუკუნეებისთვის დამახასიათებელი გალავანი მართკუთხა იყო და კუთხეებში ოთხი კოშკი ჰქონდა. ადრეული ლაკუასტის ციხესთან მისი გაიგივება დაუდასტურებელია.",
+        "en": "The 2021 publication describes fortress remains within private household plots in central Lagodekhi. The rectangular enclosure had four corner towers, a layout characteristic of the 17th–18th centuries. Its identification with the earlier Lakuasti fortress is unconfirmed."
+      }
+    },
+    {
+      "period": {
+        "ka": "წყარო · 2021",
+        "en": "Source · 2021"
+      },
+      "text": {
+        "ka": "ცნობა ეფუძნება გამოცემის 33-ე გვერდს. დღევანდელი მდგომარეობა და წვდომა ადგილზე უნდა გადამოწმდეს.",
+        "en": "Based on page 33 of the publication. Present condition and access require local confirmation."
+      }
+    }
+  ]
+}
 ];
 
-export const heritageSource = "https://dspace.nplg.gov.ge/bitstream/1234/361856/1/LagodekhisMunicipalitetisIstoriuliDzeglebi.pdf";
+export const heritageSource = "https://dspace.nplg.gov.ge/handle/1234/361856";
 
 export const homeImages = images;
 
@@ -2403,7 +2494,7 @@ export const timeline = [
     title: { ka: "ალაზნის ველის ადრეული კვალი", en: "Early traces in the Alazani valley" },
     text: {
       ka: "ლაგოდეხის მუნიციპალიტეტში აღმოჩენილია პრეისტორიული ნამოსახლარები და სამარხები. არქეოლოგიური მასალა ადგილობრივ მუზეუმშიცაა წარმოდგენილი.",
-      en: "Archaeological collections in the local museum reveal layers of life in the region. Georgia Travel describes human presence here as dating back thousands of years.",
+      en: "Prehistoric settlements and burials have been excavated in Lagodekhi municipality. Archaeological material is also displayed in the local museum.",
     },
   },
   {
@@ -2434,8 +2525,8 @@ export const timeline = [
     year: { ka: "დღეს", en: "Today" },
     title: { ka: "ხუთი მონიშნული ბილიკი", en: "Five marked trails" },
     text: {
-      ka: "ვიზიტორთა ცენტრი, მონიშნული მარშრუტები და საგანმანათლებლო სივრცეები ბუნების დაცვას ტურისტულ გამოცდილებასთან აკავშირებს.",
-      en: "A visitor centre, marked routes and educational spaces connect conservation with the visitor experience.",
+      ka: "დაცული ტერიტორიების ადმინისტრაცია ხუთ მონიშნულ ტურისტულ ბილიკს აღწერს. ვიზიტორთა ცენტრში შესაძლებელია მარშრუტებისა და უსაფრთხოების წესების გაცნობა.",
+      en: "The protected areas administration lists five marked tourist trails. The visitor centre provides information about routes and safety rules.",
     },
   },
 ] satisfies { year: string | Localized; title: Localized; text: Localized }[];
@@ -2445,23 +2536,23 @@ export const traditions = [
     name: { ka: "ჰერეთობა", en: "Heretoba" },
     timing: { ka: "შემოდგომაზე", en: "In autumn" },
     description: {
-      ka: "სახალხო დღესასწაული ადგილობრივ ანსამბლებს, სპორტულ შეჯიბრებებს, ხალხური რეწვის გამოფენა-გაყიდვასა და მუნიციპალიტეტის მიღწევებს აერთიანებს.",
-      en: "A public celebration bringing together local ensembles, sports, folk-craft exhibitions and the municipality’s achievements.",
+      ka: "სახალხო დღესასწაული კულტურული ღონისძიებებით, სპორტული შეჯიბრებებითა და ხალხური რეწვის ნიმუშების გამოფენა-გაყიდვით.",
+      en: "A public celebration with cultural events, sports competitions and folk-craft exhibitions and sales.",
     },
   },
   {
     name: { ka: "კოსტაობა", en: "Kostaoba" },
     timing: { ka: "21 სექტემბერი • არეშფერანი", en: "21 September • Areshperani" },
     description: {
-      ka: "კოსტა ხეთაგუროვის ხსოვნისადმი მიძღვნილი დღე კულტურული და სპორტული ღონისძიებებით, ტრადიციული კერძებითა და ქართული სუფრის ადათ-წესებით.",
-      en: "A day honouring Kosta Khetagurovi with cultural and sporting events, traditional dishes and the customs of the Georgian supra.",
+      ka: "ოსი მწერლისა და საზოგადო მოღვაწის, კოსტა ხეთაგუროვისადმი მიძღვნილი დღე კულტურული და სპორტული ღონისძიებებით.",
+      en: "A day honouring Ossetian writer and public figure Kosta Khetagurov, with cultural and sporting events.",
     },
   },
   {
     name: { ka: "თევდორობა", en: "Tevdoroba" },
     timing: { ka: "ლელიანი • აღდგომამდე 7 კვირა", en: "Leliani • seven weeks before Easter" },
     description: {
-      ka: "წმინდა თევდორეს ხსენების დღე სადღესასწაულო წირვის, სპორტული და კულტურული ღონისძიებების გაერთიანებით.",
+      ka: "წმინდა თევდორეს ხსენების დღე. სადღესასწაულო წირვის შემდეგ იმართება სპორტული და კულტურული ღონისძიებები.",
       en: "Saint Theodore’s remembrance day, marked by a festive service alongside cultural and sporting events.",
     },
   },
@@ -2469,8 +2560,8 @@ export const traditions = [
     name: { ka: "ნოვრუზ-ბაირამობა", en: "Nowruz-Bairamoba" },
     timing: { ka: "გაზაფხულის ბუნიობა", en: "Spring equinox" },
     description: {
-      ka: "დღესასწაული ბუნების გამოცოცხლებასა და ახალი სეზონის დაწყებას უკავშირდება — მუნიციპალიტეტის მრავალფეროვანი კულტურული ტრადიციის ნაწილი.",
-      en: "A celebration of nature’s renewal and the new season, part of the municipality’s diverse cultural traditions.",
+      ka: "გაზაფხულისა და ახალი წლის დღესასწაული, რომელსაც მუნიციპალიტეტის აზერბაიჯანული თემი აღნიშნავს.",
+      en: "A spring and New Year celebration observed by the municipality’s Azerbaijani community.",
     },
   },
 ] satisfies { name: Localized; timing: Localized; description: Localized }[];

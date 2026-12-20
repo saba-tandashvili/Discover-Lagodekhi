@@ -45,7 +45,7 @@ export const Route = createFileRoute("/planner")({
         content:
           "აირჩიე ლაგოდეხის ადგილები, დაალაგე საკუთარი მარშრუტი, გააზიარე ბმული ან შეინახე PDF-ად.",
       },
-      { property: "og:title", content: "დაგეგმე მარშრუტის მარშრუტი" },
+      { property: "og:title", content: "დაგეგმე საკუთარი მარშრუტი" },
       {
         property: "og:description",
         content: "ინტერაქტიული ტურისტული გეგმა ადგილების, დროისა და მანძილის შეფასებით.",
@@ -121,8 +121,8 @@ function PlannerPage() {
             </h1>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-primary-foreground/65">
               {language === "ka"
-                ? "აირჩიე ადგილები, შეცვალე მათი რიგი და მიიღე საერთო დროისა და მანძილის სურათი. გეგმა ბმულში ინახება — გაგზავნე მეგობრებთან."
-                : "Choose places, arrange their order and see the combined time and distance. Your plan lives in the link, ready to share with friends."}
+                ? "აირჩიე ადგილები და შეცვალე მათი რიგი. ჯამებში მხოლოდ ცნობილი მონაცემები შედის; ადგილებს შორის გადაადგილება არ ითვლება. გეგმის გაზიარება ბმულით შეგიძლია."
+                : "Choose places and arrange their order. Totals include only known data and exclude transfers between places. Share your plan using its link."}
             </p>
           </div>
           <div className="flex items-center gap-3 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 px-5 py-4">
@@ -211,7 +211,7 @@ function PlannerPage() {
                 02 · {language === "ka" ? "დაგეგმვა" : "Arrange"}
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold text-primary">
-                {language === "ka" ? "შენი დღის წესრიგი" : "Your itinerary"}
+                {language === "ka" ? "შენი მარშრუტი" : "Your itinerary"}
               </h2>
             </div>
             {stops.length > 0 && (
@@ -264,7 +264,7 @@ function PlannerPage() {
                 </div>
                 <div>
                   <p className="font-display text-2xl font-semibold text-primary">
-                    {totals.estimatedDays || "—"}
+                    {totals.incomplete ? "—" : totals.estimatedDays || "—"}
                   </p>
                   <p className="mt-1 text-[10px] leading-4 text-muted-foreground">
                     {language === "ka" ? "საორიენტაციო დღე" : "estimated days"}
@@ -352,7 +352,7 @@ function PlannerPage() {
               </div>
             )}
 
-            {totals.incomplete && <p role="status" className="mx-5 mb-5 rounded-2xl border border-border bg-secondary p-4 text-xs leading-6 text-primary">{language === "ka" ? "სრული დრო და მანძილი უცნობია: ზოგი ძეგლის მონაცემები დაუზუსტებელია. რიცხვებში მხოლოდ ცნობილი მონაცემებია შეჯამებული; ისინი სრული გეგმის ხანგრძლივობას არ აჩვენებს." : "Full distance and duration are unknown: some monument data is not confirmed. Numbers include only known data, not the duration of the complete itinerary."}</p>}
+            {totals.incomplete && <p role="status" className="mx-5 mb-5 rounded-2xl border border-border bg-secondary p-4 text-xs leading-6 text-primary">{language === "ka" ? "სრული დრო და მანძილი უცნობია: ზოგი ძეგლის მონაცემები დაუზუსტებელია. რიცხვებში მხოლოდ ცნობილი მონაცემებია შეჯამებული; ისინი სრული გეგმის ხანგრძლივობას არ აჩვენებენ." : "Full distance and duration are unknown: some monument data is not confirmed. Numbers include only known data, not the duration of the complete itinerary."}</p>}
 
             {totals.includesMultiDay && (
               <div className="mx-5 mb-5 rounded-2xl bg-secondary p-4 sm:mx-7 sm:mb-7">

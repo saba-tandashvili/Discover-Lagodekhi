@@ -49,14 +49,15 @@ export const Route = createFileRoute("/places/$slug")({
 });
 
 function PlaceNotFound() {
+  const { language, t } = useLanguage();
   return (
     <div className="mx-auto max-w-2xl px-5 py-28 text-center">
-      <h1 className="font-display text-4xl font-semibold text-primary">ადგილი ვერ მოიძებნა</h1>
+      <h1 className="font-display text-4xl font-semibold text-primary">{language === "ka" ? "ადგილი ვერ მოიძებნა" : "Place not found"}</h1>
       <Link
         to="/places"
         className="mt-6 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
       >
-        ყველა ადგილი · All places
+        {t("backToPlaces")}
       </Link>
     </div>
   );

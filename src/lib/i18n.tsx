@@ -47,8 +47,8 @@ const copy = {
     moveUp: "წინ გადატანა",
     moveDown: "უკან გადატანა",
     routeName: "მარშრუტის სახელი",
-    routeNamePlaceholder: "მაგ. შემოდგომის ლაგოდეხი",
-    myRoute: "ჩემი ლაგოდეხი",
+    routeNamePlaceholder: "მაგ. ლაგოდეხის ძეგლები",
+    myRoute: "ჩემი მარშრუტი",
     visitorNote:
       "მონაცემები საორიენტაციოა. წინასწარ შეამოწმე ამინდი, ბილიკის მდგომარეობა და რეგისტრაციის წესები.",
   },
@@ -97,8 +97,8 @@ const copy = {
     moveUp: "Move earlier",
     moveDown: "Move later",
     routeName: "Route name",
-    routeNamePlaceholder: "e.g. Autumn in Lagodekhi",
-    myRoute: "My Lagodekhi",
+    routeNamePlaceholder: "e.g. Lagodekhi monuments",
+    myRoute: "My route",
     visitorNote:
       "Distances and times are indicative. Check weather, trail conditions and registration rules before setting out.",
   },

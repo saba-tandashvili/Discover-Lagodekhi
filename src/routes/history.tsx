@@ -21,7 +21,7 @@ export const Route = createFileRoute("/history")({
         content:
           "ლაგოდეხის ქრონოლოგია, 1934 წლის არქივული ფოტო, თანამედროვე ხედები და ადგილობრივი ტრადიციები.",
       },
-      { property: "og:title", content: "ლაგოდეხის ისტორია და ცოცხალი ტრადიციები" },
+      { property: "og:title", content: "ლაგოდეხის ისტორია და ტრადიციები" },
       {
         property: "og:description",
         content: "შეადარე წარსული და აწმყო და გაეცანი ლაგოდეხის კულტურულ კალენდარს.",
@@ -40,15 +40,15 @@ function HistoryPage() {
       <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20 lg:px-12 lg:py-20">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-            {language === "ka" ? "მეხსიერების რუკა" : "A map of memory"}
+            {language === "ka" ? "ისტორია და კულტურა" : "History and culture"}
           </p>
           <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.08] tracking-tight text-primary sm:text-6xl">
-            {language === "ka" ? "წარსული აქ ჯერ კიდევ საუბრობს" : "The past still speaks here"}
+            {language === "ka" ? "ლაგოდეხის ისტორია" : "History of Lagodekhi"}
           </h1>
           <p className="mt-6 max-w-xl text-base leading-8 text-muted-foreground">
             {language === "ka"
-              ? "წაიკითხე ქალაქის ისტორია ეპოქების მიხედვით, შეადარე არქივული და თანამედროვე კადრები და გაიცანი დღესასწაულები, რომლებიც თაობებს აკავშირებს."
-              : "Read the town’s story by era, compare archival and contemporary frames, and meet the celebrations that connect generations."}
+              ? "გაეცანი ლაგოდეხის ქრონოლოგიას, ნახე საარქივო ფოტო და წაიკითხე ადგილობრივი დღესასწაულების შესახებ."
+              : "Read the Lagodekhi timeline, view an archival photograph and learn about local celebrations."}
           </p>
           <a
             href="#timeline"
@@ -94,7 +94,7 @@ function HistoryPage() {
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-              {language === "ka" ? "ეპოქების გავლით" : "Through the eras"}
+              {language === "ka" ? "ძირითადი თარიღები" : "Key dates"}
             </p>
             <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight text-primary sm:text-5xl">
               {language === "ka" ? "ლაგოდეხის ქრონოლოგია" : "A Lagodekhi timeline"}
@@ -162,7 +162,7 @@ function HistoryPage() {
             {language === "ka" ? "1934 ↔ დღეს" : "1934 ↔ today"}
           </p>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-5xl">
-            {language === "ka" ? "გადააწიე დროში" : "Slide through time"}
+            {language === "ka" ? "შეადარე ფოტოები" : "Compare photographs"}
           </h2>
           <p className="mt-6 text-base leading-8 text-muted-foreground">
             {language === "ka"
@@ -188,8 +188,8 @@ function HistoryPage() {
               </p>
               <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 {language === "ka"
-                  ? "ტრადიცია მოვლენა კი არა, ურთიერთობაა"
-                  : "Tradition is a relationship, not an event"}
+                  ? "ადგილობრივი დღესასწაულები"
+                  : "Local celebrations"}
               </h2>
             </div>
             <p className="max-w-2xl self-end text-sm leading-7 text-primary-foreground/65">
@@ -243,8 +243,8 @@ function HistoryPage() {
             </h2>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">
               {language === "ka"
-                ? "ქართული სუფრა სტუმართმოყვარეობის, თამადის, სადღეგრძელოებისა და ერთად ყოფნის ტრადიციაა. თუ ადგილობრივი სუფრის სტუმარი ხარ, მიჰყევი მასპინძლისა და თამადის რიტმს — ეს ურთიერთპატივისცემის ნაწილია."
-                : "The Georgian supra is a tradition of hospitality, a toastmaster, toasts and togetherness. When invited, follow the host and tamada’s rhythm as part of mutual respect."}
+                ? "ქართულ სუფრას თამადა უძღვება. სტუმრობისას გაითვალისწინე მასპინძლის წესები და პატივი ეცი სხვა მონაწილეებს."
+                : "A Georgian supra is led by a tamada, or toastmaster. Follow the host’s customs and respect the other guests."}
             </p>
           </article>
           <article className="rounded-[2rem] border border-border bg-card p-8 sm:p-10">
@@ -254,18 +254,12 @@ function HistoryPage() {
             </h2>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">
               {language === "ka"
-                ? "ისტორიულ ნაგებობებში არ ავდგეთ კედლებზე, არ ავახლოვდეთ მოუთავსებელ ნანგრევებს და დავიცვათ მონიშნული სავალი ნაწილი. ასე ძეგლი შემდეგი თაობისთვისაც შენარჩუნდება."
-                : "At historic sites, avoid climbing walls or approaching unstable ruins, and stay on marked paths. This helps preserve the monument for the next generation."}
+                ? "ძეგლების კედლებზე ნუ ახვალ. მოერიდე არამდგრად ნანგრევებს და, სადაც ბილიკი მონიშნულია, მიჰყევი მას."
+                : "Do not climb monument walls or approach unstable ruins. Follow marked paths where available."}
             </p>
           </article>
         </div>
         <div className="mt-16 text-center">
-          <Quote className="mx-auto size-7 text-accent" />
-          <p className="mx-auto mt-5 max-w-3xl font-display text-3xl font-semibold leading-snug text-primary sm:text-4xl">
-            {language === "ka"
-              ? "ადგილის ნამდვილი გაცნობა მისი მოსმენით იწყება."
-              : "Truly knowing a place begins by listening to it."}
-          </p>
           <Link
             to="/places"
             className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground"

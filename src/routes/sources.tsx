@@ -63,7 +63,7 @@ export const Route = createFileRoute("/sources")({
         content: "ლაგოდეხის ციფრული მეგზურის კვლევითი წყაროები, ფოტოების ავტორები და ლიცენზიები.",
       },
       { property: "og:title", content: "წყაროები და ფოტოების ავტორები" },
-      { property: "og:description", content: "კონტენტის წყაროები და ვიზუალური მასალის ატრიბუცია." },
+      { property: "og:description", content: "ინფორმაციის წყაროები, ფოტოების ავტორები და ლიცენზიები." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -76,7 +76,7 @@ function SourcesPage() {
   return (
     <div className="mx-auto max-w-[1100px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-        {language === "ka" ? "გამჭვირვალე კონტენტი" : "Transparent content"}
+        {language === "ka" ? "ინფორმაციის საფუძველი" : "Information sources"}
       </p>
       <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight text-primary sm:text-6xl">
         {language === "ka" ? "წყაროები და ავტორები" : "Sources and credits"}
@@ -160,8 +160,8 @@ function SourcesPage() {
         <Info className="mt-0.5 size-5 shrink-0 text-primary" />
         <p className="text-xs leading-6 text-muted-foreground">
           {language === "ka"
-            ? "„აღმოაჩინე ლაგოდეხი“ არის დამოუკიდებელი საინფორმაციო გამოცდილება და არ წარმოადგენს დაცული ტერიტორიების ადმინისტრაციის ან მუნიციპალიტეტის ოფიციალურ საიტს. გადაუდებელი და სარეგისტრაციო ინფორმაციისთვის გამოიყენე ოფიციალური წყაროები."
-            : "Discover Lagodekhi is an independent visitor experience, not the official website of the protected areas administration or municipality. Use official sources for urgent and registration information."}
+            ? "„აღმოაჩინე ლაგოდეხი“ არის დამოუკიდებელი საინფორმაციო მეგზური და არ წარმოადგენს დაცული ტერიტორიების ადმინისტრაციის ან მუნიციპალიტეტის ოფიციალურ საიტს. გადაუდებელი და სარეგისტრაციო ინფორმაციისთვის გამოიყენე ოფიციალური წყაროები."
+            : "Discover Lagodekhi is an independent visitor guide, not the official website of the protected areas administration or municipality. Use official sources for urgent and registration information."}
         </p>
       </div>
     </div>
