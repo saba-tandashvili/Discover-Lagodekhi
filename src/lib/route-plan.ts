@@ -17,12 +17,18 @@ export function getRoutePlaces(stops: string[]) {
 export function calculateRoute(routePlaces: Place[]) {
   const totalDistance = routePlaces.reduce((sum, place) => sum + (place.distanceKm ?? 0), 0);
   const totalHours = routePlaces.reduce((sum, place) => sum + (place.visitHours ?? 0), 0);
-  const incomplete = routePlaces.some((place) => place.distanceKm === null || place.visitHours === null);
+  const incomplete = routePlaces.some(
+    (place) => place.distanceKm === null || (place.visitHours === null && !place.days),
+  );
   const dayUnits = routePlaces.reduce(
     (sum, place) => sum + (place.days ?? (place.visitHours ?? 0) / 8),
     0,
   );
-  const estimatedDays = routePlaces.length === 0 ? 0 : Math.max(1, Math.ceil(dayUnits));
+  const estimatedDays = incomplete
+    ? null
+    : routePlaces.length === 0
+      ? 0
+      : Math.max(1, Math.ceil(dayUnits));
   const includesMultiDay = routePlaces.some((place) => Boolean(place.days));
   return { totalDistance, totalHours, estimatedDays, includesMultiDay, incomplete };
 }

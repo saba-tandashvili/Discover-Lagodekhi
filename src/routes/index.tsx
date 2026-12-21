@@ -290,7 +290,9 @@ function HomePage() {
             {language === "ka" ? "ფოტოების შედარება" : "Photograph comparison"}
           </p>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-5xl">
-            {language === "ka" ? "არქივული და თანამედროვე ფოტოები" : "Archival and modern photographs"}
+            {language === "ka"
+              ? "არქივული და თანამედროვე ფოტოები"
+              : "Archival and modern photographs"}
           </h2>
           <p className="mt-6 text-base leading-8 text-muted-foreground">
             {language === "ka"
@@ -318,9 +320,7 @@ function HomePage() {
                 {language === "ka" ? "ადგილობრივი ტრადიციები" : "Local traditions"}
               </p>
               <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-                {language === "ka"
-                  ? "დღესასწაულები მუნიციპალიტეტში"
-                  : "Municipal celebrations"}
+                {language === "ka" ? "დღესასწაულები მუნიციპალიტეტში" : "Municipal celebrations"}
               </h2>
               <p className="mt-6 max-w-lg text-sm leading-7 text-primary-foreground/70">
                 {language === "ka"
@@ -351,9 +351,7 @@ function HomePage() {
                     <h3 className="font-display text-xl font-semibold leading-snug sm:text-2xl">
                       {local(tradition.name)}
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-accent">
-                      {local(tradition.timing)}
-                    </p>
+                    <p className="mt-2 text-sm leading-6 text-accent">{local(tradition.timing)}</p>
                   </div>
                 </div>
               ))}
@@ -371,14 +369,12 @@ function HomePage() {
             {language === "ka" ? "მარშრუტის დაგეგმვა" : "Route planning"}
           </p>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-6xl">
-            {language === "ka"
-              ? "შექმენი საკუთარი მარშრუტი"
-              : "Create your route"}
+            {language === "ka" ? "შექმენი საკუთარი მარშრუტი" : "Create your route"}
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground">
             {language === "ka"
-              ? "დაამატე ღირსშესანიშნაობები, დაალაგე მათი რიგი, ნახე საერთო დრო და მანძილი, შემდეგ კი გააზიარე ან შეინახე PDF-ად."
-              : "Add places, arrange their order, see the total time and distance, then share your plan or save it as a PDF."}
+              ? "დაამატე ადგილები, შეცვალე მათი რიგი და ნახე ცნობილი მანძილების ჯამი. გააზიარე გეგმის ბმული ან შეინახე PDF-ად."
+              : "Add places, arrange their order and see the sum of confirmed distances. Share the plan’s link or save it as a PDF."}
           </p>
           <Link
             to="/planner"

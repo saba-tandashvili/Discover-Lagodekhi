@@ -8,19 +8,31 @@ export function PlaceCard({ place, priority = false }: { place: Place; priority?
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border/80 bg-card shadow-[0_1px_0_var(--color-border)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_55px_-32px_var(--color-primary)]">
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-        {place.image ? <img
-          src={place.image}
-          alt={local(place.imageAlt)}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : "auto"}
-          className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-        /> : <div className="flex h-full flex-col justify-center bg-secondary px-6 text-primary"><Landmark className="size-8 text-accent" /><p className="mt-4 text-sm font-semibold">{local(place.location)}</p><p className="mt-2 text-xs">{language === "ka" ? "ისტორიული ძეგლი" : "Historic monument"}</p></div>}
+        {place.image ? (
+          <img
+            src={place.image}
+            alt={local(place.imageAlt)}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="flex h-full flex-col justify-center bg-secondary px-6 text-primary">
+            <Landmark className="size-8 text-accent" />
+            <p className="mt-4 text-sm font-semibold">{local(place.location)}</p>
+            <p className="mt-2 text-xs">
+              {language === "ka" ? "ისტორიული ძეგლი" : "Historic monument"}
+            </p>
+          </div>
+        )}
         <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-primary backdrop-blur-md">
           {t(place.category === "history" ? "heritage" : place.category)}
         </span>
-        {place.visitHours !== null && <span className="absolute bottom-4 right-4 rounded-full bg-primary/85 px-3 py-1.5 text-xs font-medium text-primary-foreground backdrop-blur-md">
-          {local(place.duration)}
-        </span>}
+        {place.visitHours !== null && (
+          <span className="absolute bottom-4 right-4 rounded-full bg-primary/85 px-3 py-1.5 text-xs font-medium text-primary-foreground backdrop-blur-md">
+            {local(place.duration)}
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">
@@ -45,10 +57,12 @@ export function PlaceCard({ place, priority = false }: { place: Place; priority?
               ? `${place.distanceKm.toLocaleString(language === "ka" ? "ka-GE" : "en-US")} ${language === "ka" ? "კმ" : "km"}`
               : local(place.location)}
           </span>
-          {place.difficulty && <span className="inline-flex items-center gap-1.5">
-            <Mountain className="size-3.5 text-primary" />
-            {t(place.difficulty)}
-          </span>}
+          {place.difficulty && (
+            <span className="inline-flex items-center gap-1.5">
+              <Mountain className="size-3.5 text-primary" />
+              {t(place.difficulty)}
+            </span>
+          )}
         </div>
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/80 pt-5">
           <Link

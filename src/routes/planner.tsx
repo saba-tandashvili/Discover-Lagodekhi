@@ -163,12 +163,18 @@ function PlannerPage() {
                   className={`overflow-hidden rounded-3xl border bg-card transition-colors ${selected ? "border-primary/45" : "border-border"}`}
                 >
                   <div className="flex gap-4 p-4">
-                    {place.image ? <img
-                      src={place.image}
-                      alt=""
-                      className="size-24 shrink-0 rounded-2xl object-cover sm:size-28"
-                      loading="lazy"
-                    /> : <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-secondary text-primary"><Map className="size-6" /></div>}
+                    {place.image ? (
+                      <img
+                        src={place.image}
+                        alt=""
+                        className="size-24 shrink-0 rounded-2xl object-cover sm:size-28"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-secondary text-primary">
+                        <Map className="size-6" />
+                      </div>
+                    )}
                     <div className="min-w-0 flex-1 py-1">
                       <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-accent">
                         {local(place.eyebrow)}
@@ -254,12 +260,20 @@ function PlannerPage() {
                 </div>
                 <div>
                   <p className="font-display text-2xl font-semibold text-primary">
-                    {totals.totalDistance.toLocaleString(language === "ka" ? "ka-GE" : "en-US", {
-                      maximumFractionDigits: 1,
-                    })}
+                    {routePlaces.some((place) => place.distanceKm !== null)
+                      ? totals.totalDistance.toLocaleString(language === "ka" ? "ka-GE" : "en-US", {
+                          maximumFractionDigits: 1,
+                        })
+                      : "—"}
                   </p>
                   <p className="mt-1 text-[10px] leading-4 text-muted-foreground">
-                    {language === "ka" ? "კმ ბილიკებზე" : "km on trails"}
+                    {language === "ka"
+                      ? totals.incomplete
+                        ? "კმ · ცნობილი ჯამი"
+                        : "კმ ბილიკებზე"
+                      : totals.incomplete
+                        ? "km · known total"
+                        : "km on trails"}
                   </p>
                 </div>
                 <div>
@@ -352,7 +366,16 @@ function PlannerPage() {
               </div>
             )}
 
-            {totals.incomplete && <p role="status" className="mx-5 mb-5 rounded-2xl border border-border bg-secondary p-4 text-xs leading-6 text-primary">{language === "ka" ? "სრული დრო და მანძილი უცნობია: ზოგი ძეგლის მონაცემები დაუზუსტებელია. რიცხვებში მხოლოდ ცნობილი მონაცემებია შეჯამებული; ისინი სრული გეგმის ხანგრძლივობას არ აჩვენებენ." : "Full distance and duration are unknown: some monument data is not confirmed. Numbers include only known data, not the duration of the complete itinerary."}</p>}
+            {totals.incomplete && (
+              <p
+                role="status"
+                className="mx-5 mb-5 rounded-2xl border border-border bg-secondary p-4 text-xs leading-6 text-primary"
+              >
+                {language === "ka"
+                  ? "სრული დრო და მანძილი უცნობია: ზოგი ძეგლის მონაცემები დაუზუსტებელია. რიცხვებში მხოლოდ ცნობილი მონაცემებია შეჯამებული; ისინი სრული გეგმის ხანგრძლივობას არ აჩვენებენ."
+                  : "Full distance and duration are unknown: some monument data is not confirmed. Numbers include only known data, not the duration of the complete itinerary."}
+              </p>
+            )}
 
             {totals.includesMultiDay && (
               <div className="mx-5 mb-5 rounded-2xl bg-secondary p-4 sm:mx-7 sm:mb-7">

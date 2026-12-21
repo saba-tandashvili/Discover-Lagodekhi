@@ -39,9 +39,16 @@ function PlacesPage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const filtered = filterPlaces(search);
-  const villages = [...new Map(places.filter((place) => place.settlement).map((place) => [place.settlement!.ka, place.settlement!])).values()].sort((a, b) => a.ka.localeCompare(b.ka, "ka"));
+  const villages = [
+    ...new Map(
+      places
+        .filter((place) => place.settlement)
+        .map((place) => [place.settlement!.ka, place.settlement!]),
+    ).values(),
+  ].sort((a, b) => a.ka.localeCompare(b.ka, "ka"));
   const hasFilters = Boolean(
-    search.q || search.village ||
+    search.q ||
+    search.village ||
     (search.category && search.category !== "all") ||
     (search.duration && search.duration !== "all"),
   );
@@ -69,7 +76,9 @@ function PlacesPage() {
       <section className="texture-paper border-b border-border/70">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
-            {language === "ka" ? "ლაგოდეხის მუნიციპალიტეტის ადგილები" : "Places across Lagodekhi municipality"}
+            {language === "ka"
+              ? "ლაგოდეხის მუნიციპალიტეტის ადგილები"
+              : "Places across Lagodekhi municipality"}
           </p>
           <div className="mt-4 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.08] tracking-tight text-primary sm:text-6xl">
@@ -77,8 +86,8 @@ function PlacesPage() {
             </h1>
             <p className="max-w-xl text-base leading-8 text-muted-foreground">
               {language === "ka"
-                ? "მოძებნე ადგილი ან სოფელი. კატალოგშია ოფიციალური ბილიკები და 2021 წლის კვლევაში აღწერილი ძეგლები. ზოგი ადგილის მანძილი და მონახულების დრო დაუზუსტებელია."
-                : "Search by place or village. The catalogue includes official trails and monuments documented in the 2021 study. Some visiting distances and times are not confirmed."}
+                ? "მოძებნე ადგილი ან სოფელი. კატალოგშია დაცული ტერიტორიების ბილიკები, მუზეუმი და 2021 წლის კვლევაში აღწერილი ძეგლები. ზოგი ადგილის მანძილი, მონახულების დრო და დღევანდელი წვდომა დაუზუსტებელია."
+                : "Search by place or village. The catalogue includes protected-area trails, the museum and monuments described in the 2021 study. Some distances, visiting times and current access conditions are unconfirmed."}
             </p>
           </div>
         </div>
@@ -144,9 +153,18 @@ function PlacesPage() {
           </div>
           <label className="mt-5 flex flex-wrap items-center gap-3 border-t border-border pt-5 text-sm font-semibold text-primary">
             {language === "ka" ? "ქალაქი / სოფელი" : "Town / village"}
-            <select aria-label={language === "ka" ? "ქალაქი / სოფელი" : "Town / village"} value={search.village ?? ""} onChange={(event) => update({ village: event.target.value || undefined })} className="h-11 max-w-full rounded-full border border-input bg-background px-4 text-sm">
+            <select
+              aria-label={language === "ka" ? "ქალაქი / სოფელი" : "Town / village"}
+              value={search.village ?? ""}
+              onChange={(event) => update({ village: event.target.value || undefined })}
+              className="h-11 max-w-full rounded-full border border-input bg-background px-4 text-sm"
+            >
               <option value="">{language === "ka" ? "ყველა დასახლება" : "All settlements"}</option>
-              {villages.map((village) => <option key={village.ka} value={village.ka}>{local(village)}</option>)}
+              {villages.map((village) => (
+                <option key={village.ka} value={village.ka}>
+                  {local(village)}
+                </option>
+              ))}
             </select>
           </label>
         </div>

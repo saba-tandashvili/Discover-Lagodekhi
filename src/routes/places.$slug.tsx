@@ -52,7 +52,9 @@ function PlaceNotFound() {
   const { language, t } = useLanguage();
   return (
     <div className="mx-auto max-w-2xl px-5 py-28 text-center">
-      <h1 className="font-display text-4xl font-semibold text-primary">{language === "ka" ? "ადგილი ვერ მოიძებნა" : "Place not found"}</h1>
+      <h1 className="font-display text-4xl font-semibold text-primary">
+        {language === "ka" ? "ადგილი ვერ მოიძებნა" : "Place not found"}
+      </h1>
       <Link
         to="/places"
         className="mt-6 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
@@ -115,27 +117,49 @@ function PlaceDetailsPage() {
               </a>
             </div>
           </div>
-          {place.image ? <figure className="relative">
-            <div className="aspect-[4/3] overflow-hidden rounded-[2rem] bg-muted shadow-[0_30px_60px_-40px_var(--color-primary)]">
-              <img
-                src={place.image}
-                alt={local(place.imageAlt)}
-                className="size-full object-cover"
-                fetchPriority="high"
-              />
-            </div>
-            <figcaption className="mt-3 text-right text-[10px] text-muted-foreground">
-              {t("photo")}:{" "}
+          {place.image ? (
+            <figure className="relative">
+              <div className="aspect-[4/3] overflow-hidden rounded-[2rem] bg-muted shadow-[0_30px_60px_-40px_var(--color-primary)]">
+                <img
+                  src={place.image}
+                  alt={local(place.imageAlt)}
+                  className="size-full object-cover"
+                  fetchPriority="high"
+                />
+              </div>
+              <figcaption className="mt-3 text-right text-[10px] text-muted-foreground">
+                {t("photo")}:{" "}
+                <a
+                  href={place.creditUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline-offset-2 hover:underline"
+                >
+                  {place.credit}
+                </a>
+              </figcaption>
+            </figure>
+          ) : (
+            <div className="rounded-[2rem] border border-border bg-secondary p-8">
+              <Landmark className="size-10 text-accent" />
+              <h2 className="mt-5 font-display text-2xl font-semibold text-primary">
+                {local(place.location)}
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                {language === "ka"
+                  ? "აღწერა ეფუძნება 2021 წლის კვლევას. ფოტო არ არის წარმოდგენილი."
+                  : "The description is based on the 2021 study. No photograph is provided."}
+              </p>
               <a
-                href={place.creditUrl}
+                href={place.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="underline-offset-2 hover:underline"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary underline"
               >
-                {place.credit}
+                {t("source")} · 2021 <ExternalLink className="size-4" />
               </a>
-            </figcaption>
-          </figure> : <div className="rounded-[2rem] border border-border bg-secondary p-8"><Landmark className="size-10 text-accent" /><h2 className="mt-5 font-display text-2xl font-semibold text-primary">{local(place.location)}</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{local(place.description)}</p><a href={place.sourceUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary underline">{t("source")} · 2021 <ExternalLink className="size-4" /></a></div>}
+            </div>
+          )}
         </div>
         <div className="mt-12 grid grid-cols-2 overflow-hidden rounded-3xl border border-border bg-card md:grid-cols-4">
           {[
@@ -146,11 +170,23 @@ function PlaceDetailsPage() {
                 place.distanceKm !== null && place.distanceKm > 0
                   ? `${place.distanceKm.toLocaleString(language === "ka" ? "ka-GE" : "en-US")} ${language === "ka" ? "კმ" : "km"}`
                   : language === "ka"
-                    ? (place.distanceKm === null ? "დაუზუსტებელია" : "ქალაქში")
-                    : (place.distanceKm === null ? "Not confirmed" : "In town"),
+                    ? place.distanceKm === null
+                      ? "დაუზუსტებელია"
+                      : "ქალაქში"
+                    : place.distanceKm === null
+                      ? "Not confirmed"
+                      : "In town",
             },
             { icon: Clock3, label: t("duration"), value: local(place.duration) },
-            { icon: Mountain, label: t("difficulty"), value: place.difficulty ? t(place.difficulty) : (language === "ka" ? "დაუზუსტებელია" : "Not confirmed") },
+            {
+              icon: Mountain,
+              label: t("difficulty"),
+              value: place.difficulty
+                ? t(place.difficulty)
+                : language === "ka"
+                  ? "დაუზუსტებელია"
+                  : "Not confirmed",
+            },
             { icon: CalendarDays, label: t("season"), value: local(place.season) },
           ].map((fact, index) => (
             <div
@@ -167,7 +203,15 @@ function PlaceDetailsPage() {
         </div>
       </section>
 
-      {place.historyStages && <section className="mx-auto max-w-[1440px] px-5 pb-12 sm:px-8 lg:px-12"><HistoricalStages key={place.slug} stages={place.historyStages} sourceUrl={place.sourceUrl} /></section>}
+      {place.historyStages && (
+        <section className="mx-auto max-w-[1440px] px-5 pb-12 sm:px-8 lg:px-12">
+          <HistoricalStages
+            key={place.slug}
+            stages={place.historyStages}
+            sourceUrl={place.sourceUrl}
+          />
+        </section>
+      )}
 
       <section className="border-y border-border/70 bg-card/55">
         <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:px-12 lg:py-24">
@@ -177,9 +221,7 @@ function PlaceDetailsPage() {
                 01 · {t("aboutPlace")}
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold text-primary">
-                {language === "ka"
-                  ? "აღწერა"
-                  : "Description"}
+                {language === "ka" ? "აღწერა" : "Description"}
               </h2>
               <p className="mt-5 text-base leading-8 text-muted-foreground">
                 {local(place.description)}
@@ -194,24 +236,26 @@ function PlaceDetailsPage() {
               </h2>
               <p className="mt-5 text-base leading-8 text-muted-foreground">{local(place.story)}</p>
             </div>
-            {place.highlights.length > 0 && <div className="mt-12 border-t border-border pt-12">
-              <h2 className="font-display text-3xl font-semibold text-primary">
-                {t("highlights")}
-              </h2>
-              <ul className="mt-6 grid gap-4">
-                {place.highlights.map((highlight) => (
-                  <li
-                    key={local(highlight)}
-                    className="flex items-start gap-3 text-sm leading-7 text-muted-foreground"
-                  >
-                    <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-secondary text-primary">
-                      <Check className="size-3" />
-                    </span>
-                    {local(highlight)}
-                  </li>
-                ))}
-              </ul>
-            </div>}
+            {place.highlights.length > 0 && (
+              <div className="mt-12 border-t border-border pt-12">
+                <h2 className="font-display text-3xl font-semibold text-primary">
+                  {t("highlights")}
+                </h2>
+                <ul className="mt-6 grid gap-4">
+                  {place.highlights.map((highlight) => (
+                    <li
+                      key={local(highlight)}
+                      className="flex items-start gap-3 text-sm leading-7 text-muted-foreground"
+                    >
+                      <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-secondary text-primary">
+                        <Check className="size-3" />
+                      </span>
+                      {local(highlight)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-[1.75rem] bg-primary p-7 text-primary-foreground">
@@ -230,7 +274,11 @@ function PlaceDetailsPage() {
             </div>
             <div className="rounded-[1.75rem] border border-border bg-card p-7">
               <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
-                {t("startPoint")}
+                {place.historyStages
+                  ? language === "ka"
+                    ? "დასახლება"
+                    : "Settlement"
+                  : t("startPoint")}
               </h2>
               <p className="mt-2 font-display text-xl font-semibold leading-7 text-primary">
                 {local(place.start)}

@@ -30,4 +30,23 @@ describe("route planning", () => {
     expect(moveStop(["a", "b", "c"], 1, -1)).toEqual(["b", "a", "c"]);
     expect(moveStop(["a", "b"], 0, -1)).toEqual(["a", "b"]);
   });
+
+  it("does not invent distance or days for a monument with unknown visiting data", () => {
+    expect(calculateRoute(getRoutePlaces(["tela-archangels"]))).toMatchObject({
+      totalDistance: 0,
+      totalHours: 0,
+      estimatedDays: null,
+      incomplete: true,
+    });
+  });
+
+  it("only sums confirmed distances in a mixed itinerary", () => {
+    expect(
+      calculateRoute(getRoutePlaces(["ninoskhevi-waterfall", "tela-archangels"])),
+    ).toMatchObject({
+      totalDistance: 8.5,
+      estimatedDays: null,
+      incomplete: true,
+    });
+  });
 });

@@ -187,9 +187,7 @@ function HistoryPage() {
                 {language === "ka" ? "კულტურული კალენდარი" : "Cultural calendar"}
               </p>
               <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                {language === "ka"
-                  ? "ადგილობრივი დღესასწაულები"
-                  : "Local celebrations"}
+                {language === "ka" ? "ადგილობრივი დღესასწაულები" : "Local celebrations"}
               </h2>
             </div>
             <p className="max-w-2xl self-end text-sm leading-7 text-primary-foreground/65">
