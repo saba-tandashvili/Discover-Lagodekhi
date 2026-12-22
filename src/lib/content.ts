@@ -180,7 +180,7 @@ export const places: Place[] = [
     season: { ka: "გაზაფხული • ზაფხული • შემოდგომა", en: "Spring • summer • autumn" },
     start: { ka: "მაწიმის საინფორმაციო ცენტრი", en: "Matsimi Information Centre" },
     highlights: [
-      { ka: "შუასაუკუნეების გალავანი და კარის ეკლესია", en: "Medieval walls and a court church" },
+      { ka: "შუა საუკუნეების გალავანი და კარის ეკლესია", en: "Medieval walls and a court church" },
       { ka: "ბნელი ხეობის ტყის გავლა", en: "A walk through Bneli Kheoba forest" },
       { ka: "10,5 კმ საფეხმავლო მარშრუტი", en: "A 10.5 km hiking route" },
     ],
@@ -1825,8 +1825,8 @@ export const places: Place[] = [
       en: "Rachisubani",
     },
     summary: {
-      ka: "შუა საუკუნეების ეკლესია რაჭისუბნის ჩრდილოეთით.",
-      en: "A medieval church north of Rachisubani.",
+      ka: "შუა საუკუნეების ეკლესია რაჭისუბნის ჩრდილო-აღმოსავლეთით.",
+      en: "A medieval church northeast of Rachisubani.",
     },
     description: {
       ka: "დარბაზული ეკლესია სალესავის ხევში მდებარეობს. მკვლევრები მას განვითარებულ შუა საუკუნეებს მიაკუთვნებენ. მისასვლელი გზა წინასწარ უნდა დაზუსტდეს.",
