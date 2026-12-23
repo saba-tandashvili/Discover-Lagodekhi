@@ -243,8 +243,7 @@ const representativeImagesByPlace: Record<string, keyof typeof representativeIma
   "lagodekhi-fortress": "fortressChurch",
 };
 
-export const archiveImage =
-  "/__l5e/assets-v1/19d03ff9-0796-46c7-8aec-a5f6d5aa050b/lagodekhi-archive-1934.webp";
+export const archiveImage = "https://dspace.nplg.gov.ge/bitstream/1234/244692/1/Arsi-%28363%29.jpg";
 
 export const places: Place[] = [
   {
