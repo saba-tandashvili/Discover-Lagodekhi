@@ -25,6 +25,11 @@ export function PlaceCard({ place, priority = false }: { place: Place; priority?
             </p>
           </div>
         )}
+        {place.imageIsRepresentative && (
+          <span className="absolute bottom-4 left-4 rounded-full bg-background/90 px-3 py-1.5 text-[11px] font-semibold text-primary backdrop-blur-md">
+            {language === "ka" ? "საილუსტრაციო ფოტო" : "Representative photo"}
+          </span>
+        )}
         <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-primary backdrop-blur-md">
           {t(place.category === "history" ? "heritage" : place.category)}
         </span>

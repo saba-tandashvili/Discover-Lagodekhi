@@ -1,5 +1,3 @@
-import kazanPhoto from "@/assets/images/kazan-church.asset.json";
-
 export type Language = "ka" | "en";
 export type Localized = Record<Language, string>;
 export type PlaceCategory = "nature" | "history" | "culture";
@@ -15,6 +13,7 @@ export interface Place {
   category: PlaceCategory;
   image: string;
   imageAlt: Localized;
+  imageIsRepresentative?: boolean;
   credit: string;
   creditUrl: string;
   distanceKm: number | null;
@@ -36,12 +35,213 @@ export interface Place {
 const images = {
   ninoskhevi: "/ninoskhevi-waterfall.jpg",
   rocho: "/rocho-waterfall.jpg",
-  machi: "/__l5e/assets-v1/a8bd7de9-3957-4f8f-accf-941c2ebbf9df/machi-fortress.webp",
-  blackRock: "/__l5e/assets-v1/c177f9f3-193a-4bba-84f1-b88d56483ace/black-rock-lake.webp",
-  valley: "/__l5e/assets-v1/8d4711a5-8397-4b33-9aed-da9122456d68/lagodekhi-valley.webp",
+  machi: "/machi-fortress.jpg",
+  blackRock: "/black-rock-lake.jpg",
+  valley: "/lagodekhi-valley.jpg",
   forest: "/lagodekhi-forest.jpg",
   protected: "/lagodekhi-forest.jpg",
+  representativeChurch: "/representative-kakheti-church.jpg",
+  representativeFortressChurch: "/representative-qachalauri-church.jpg",
+  representativeMonastery: "/representative-kakheti-monastery.jpg",
+  representativeRuins: "/representative-st-nina-ruins.jpg",
+  representativeGremiCitadel: "/representative-gremi-citadel.jpg",
+  representativeBenaantTower: "/representative-benaant-tower.jpg",
+  representativeLagodekhiTrail: "/representative-lagodekhi-trail.jpg",
+  representativeSighnaghiChurch: "/representative-sighnaghi-church.jpg",
+  representativeBodbiskheviAscension: "/representative-bodbiskhevi-ascension.jpg",
+  representativeSighnaghiStephen: "/representative-sighnaghi-stephen.jpg",
+  representativeBodbeMonastery: "/representative-bodbe-monastery.jpg",
+  representativeShuamtaMonastery: "/representative-shuamta-monastery.jpg",
+  representativeAlaverdiMonastery: "/representative-alaverdi-monastery.jpg",
+  representativeNekresiMonastery: "/representative-nekresi-monastery.jpg",
+  representativeIkaltoAcademy: "/representative-ikalto-academy.jpg",
+  representativeRoadsideChurch: "/representative-roadside-church.jpg",
+  representativeShenakoVillage: "/representative-shenako-church.jpg",
+  representativeTelaviFortress: "/representative-telavi-fortress.jpg",
+  representativeUjarmaFortress: "/representative-ujarma-fortress.jpg",
+  representativeSignagiTown: "/representative-signagi-town.jpg",
+  representativeDavidGareja: "/representative-david-gareja.jpg",
+  representativeLagodekhiGreen: "/representative-lagodekhi-green.jpg",
+  representativeRoadChurch: "/representative-road-church.jpg",
 } as const;
+
+const representativeImageDetails = {
+  church: {
+    image: images.representativeChurch,
+    scene: { ka: "კახეთის ეკლესიის ფოტო", en: "A church in Kakheti" },
+    credit: "DDohler · CC BY 2.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Church_in_Kakheti.jpg",
+  },
+  fortressChurch: {
+    image: images.representativeFortressChurch,
+    scene: { ka: "ქაჩალაურის ციხის ეკლესიის ფოტო", en: "The church at Qachalauri Fortress" },
+    credit: "Jaba1977 · CC BY-SA 4.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Church_if_Qachalauri_fortress.jpg",
+  },
+  monastery: {
+    image: images.representativeMonastery,
+    scene: { ka: "კახეთის მონასტრის ფოტო", en: "A monastery in Kakheti" },
+    credit: "Nino Ozbetelashvili · CC BY 2.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Monastery_in_Kakheti.jpg",
+  },
+  ruins: {
+    image: images.representativeRuins,
+    scene: {
+      ka: "კარდანახთან მდებარე წმინდა ნინოს მონასტრის ნანგრევები",
+      en: "Ruined St Nina Monastery near Kardanakhi",
+    },
+    credit: "Dmitri Yermakov · public domain",
+    creditUrl:
+      "https://commons.wikimedia.org/wiki/File:Kakhetia,_Ruined_Monastery_of_St_Nina_near_Kardanakhi.jpg",
+  },
+  gremiCitadel: {
+    image: images.representativeGremiCitadel,
+    scene: { ka: "გრემის ციტადელი, თელავთან", en: "Gremi Citadel near Telavi" },
+    credit: "Adam Jones · CC BY-SA 2.0",
+    creditUrl:
+      "https://commons.wikimedia.org/wiki/File:Gremi_Citadel_-_Near_Telavi_-_Georgia_-_02_(18238885419).jpg",
+  },
+  benaantTower: {
+    image: images.representativeBenaantTower,
+    scene: { ka: "ბენაანთის ციხის კოშკი, ზემო მაჩხაანი", en: "Tower of Benaant Castle" },
+    credit: "Jelger Groeneveld · CC BY 4.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Tower_of_Benaant_Castle.jpg",
+  },
+  lagodekhiTrail: {
+    image: images.representativeLagodekhiTrail,
+    scene: {
+      ka: "ეკლესია ლაგოდეხის დაცული ტერიტორიების ბილიკზე",
+      en: "A church on a trail in Lagodekhi Protected Areas",
+    },
+    credit: "Paata vardanashvili · CC BY-SA 4.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Lagodekhi_11.jpg",
+  },
+  sighnaghiChurch: {
+    image: images.representativeSighnaghiChurch,
+    scene: { ka: "ძველი ეკლესია სიღნაღთან", en: "An old church near Sighnaghi" },
+    credit: "rugbyxm · CC BY 2.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Ancient_Church_(sighnaghi).jpg",
+  },
+  bodbiskheviAscension: {
+    image: images.representativeBodbiskheviAscension,
+    scene: { ka: "ამაღლების ეკლესია ბოდბისხევში", en: "Ascension Church in Bodbiskhevi" },
+    credit: "Jelger Groeneveld · CC BY 4.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Ascension_Church_in_Bodbiskhevi.jpg",
+  },
+  sighnaghiStephen: {
+    image: images.representativeSighnaghiStephen,
+    scene: {
+      ka: "წმინდა სტეფანეს ეკლესია სიღნაღში",
+      en: "St Stephen's Church in Sighnaghi",
+    },
+    credit: "Silber_Mel · CC BY-SA 2.0",
+    creditUrl: "https://www.flickr.com/photos/42573295@N02/5214942020",
+  },
+  bodbeMonastery: {
+    image: images.representativeBodbeMonastery,
+    scene: { ka: "ბოდბის მონასტერი", en: "Bodbe Monastery" },
+    credit: "Carrie Kellenberger · CC BY 2.0",
+    creditUrl: "https://www.flickr.com/photos/33726063@N00/7520414738",
+  },
+  shuamtaMonastery: {
+    image: images.representativeShuamtaMonastery,
+    scene: { ka: "ახალი შუამთის მონასტერი", en: "Akhali Shuamta Monastery" },
+    credit: "shankar s. · CC BY 2.0",
+    creditUrl: "https://www.flickr.com/photos/77742560@N06/30802652210",
+  },
+  alaverdiMonastery: {
+    image: images.representativeAlaverdiMonastery,
+    scene: { ka: "ალავერდის მონასტერი", en: "Alaverdi Monastery" },
+    credit: "Geo Max · CC BY-SA 2.0",
+    creditUrl: "https://www.flickr.com/photos/107021564@N05/49742508347",
+  },
+  nekresiMonastery: {
+    image: images.representativeNekresiMonastery,
+    scene: { ka: "ნეკრესის სამონასტრო კომპლექსი", en: "Nekresi Monastery Complex" },
+    credit: "Geo Max · CC BY-SA 2.0",
+    creditUrl: "https://www.flickr.com/photos/107021564@N05/50160624252",
+  },
+  ikaltoAcademy: {
+    image: images.representativeIkaltoAcademy,
+    scene: { ka: "იყალთოს მონასტერი და აკადემია", en: "Ikalto Monastery and Academy" },
+    credit: "rost8668 · CC BY-SA 2.0",
+    creditUrl: "https://www.flickr.com/photos/56938735@N03/18202142595",
+  },
+  roadsideChurch: {
+    image: images.representativeRoadsideChurch,
+    scene: { ka: "ძველი ქვის ეკლესია კახეთის გზაზე", en: "An old stone church in Kakheti" },
+    credit: "shankar s. · CC BY 2.0",
+    creditUrl: "https://www.flickr.com/photos/77742560@N06/31170031875",
+  },
+  shenakoVillage: {
+    image: images.representativeShenakoVillage,
+    scene: { ka: "სოფელი შენაქო თუშეთში", en: "Shenako village in Tusheti" },
+    credit: "vampa_ · CC BY-SA 2.0",
+    creditUrl: "https://www.flickr.com/photos/28163325@N07/8506935302",
+  },
+  telaviFortress: {
+    image: images.representativeTelaviFortress,
+    scene: { ka: "თელავის ძველი ციხის ნაშთები", en: "Remains of the old fortress at Telavi" },
+    credit: "shankar s. · CC BY 2.0",
+    creditUrl: "https://www.flickr.com/photos/77742560@N06/31134073816",
+  },
+  ujarmaFortress: {
+    image: images.representativeUjarmaFortress,
+    scene: { ka: "უჯარმის ციხე", en: "Ujarma Fortress" },
+    credit: "shankar s. · CC BY 2.0",
+    creditUrl: "https://www.flickr.com/photos/77742560@N06/30802662980",
+  },
+  signagiTown: {
+    image: images.representativeSignagiTown,
+    scene: { ka: "ხედი სიღნაღზე", en: "A view over Sighnaghi" },
+    credit: "Aleksandr Zykov · CC BY-SA 2.0",
+    creditUrl: "https://www.flickr.com/photos/84292292@N00/38284314535",
+  },
+  davidGareja: {
+    image: images.representativeDavidGareja,
+    scene: { ka: "დავითგარეჯის სამონასტრო კომპლექსი", en: "David Gareja Monastery Complex" },
+    credit: "Krzysztof Duda · CC BY 2.0",
+    creditUrl: "https://www.flickr.com/photos/8476031@N02/8641248994",
+  },
+  lagodekhiGreen: {
+    image: images.representativeLagodekhiGreen,
+    scene: { ka: "მწვანე ტყე ლაგოდეხში", en: "Green forest in Lagodekhi" },
+    credit: "peretzp · CC BY-SA 2.0",
+    creditUrl: "https://www.flickr.com/photos/68877611@N00/3847020604",
+  },
+  roadChurch: {
+    image: images.representativeRoadChurch,
+    scene: { ka: "ეკლესია გზის ბოლოს კახეთში", en: "A church at the end of a road in Kakheti" },
+    credit: "shioshvili · CC BY-SA 2.0",
+    creditUrl: "https://www.flickr.com/photos/70601645@N00/8299715112",
+  },
+} as const;
+
+const representativeImagesByPlace: Record<string, keyof typeof representativeImageDetails> = {
+  "ganjala-church": "church",
+  "gurgeniani-castle-house": "ruins",
+  "vardisubani-old-church": "monastery",
+  "gurgeniani-st-george": "sighnaghiChurch",
+  "tela-archangels": "bodbiskheviAscension",
+  "tela-fortress": "gremiCitadel",
+  "kabali-caravanserai": "benaantTower",
+  "kochalo-basilica": "sighnaghiStephen",
+  "leliani-st-theodore": "bodbeMonastery",
+  "leliani-chreli-sakdari": "shuamtaMonastery",
+  "matsimi-caravanserai": "telaviFortress",
+  "mskhalgori-monastery": "nekresiMonastery",
+  "lako-st-nino": "ikaltoAcademy",
+  "natsiskvilari-st-theodore": "roadsideChurch",
+  "onanauri-virgin-mary": "shenakoVillage",
+  "salesavi-church": "roadChurch",
+  "sakobo-st-george": "ujarmaFortress",
+  "fodaani-st-george": "davidGareja",
+  "pona-trinity": "alaverdiMonastery",
+  "shroma-north-church": "signagiTown",
+  "shroma-south-church": "lagodekhiGreen",
+  "khoshatiani-virgin-mary": "lagodekhiTrail",
+  "lagodekhi-fortress": "fortressChurch",
+};
 
 export const archiveImage =
   "/__l5e/assets-v1/19d03ff9-0796-46c7-8aec-a5f6d5aa050b/lagodekhi-archive-1934.webp";
@@ -273,9 +473,10 @@ export const places: Place[] = [
     category: "culture",
     image: images.valley,
     imageAlt: {
-      ka: "ლაგოდეხი და ალაზნის ველი კავკასიონის ფონზე",
-      en: "Lagodekhi and the Alazani valley below the Caucasus",
+      ka: "ხედი ლაგოდეხზე და ალაზნის ველზე — საილუსტრაციო ფოტო, მუზეუმის შენობას არ ასახავს",
+      en: "View of Lagodekhi and the Alazani valley — representative photo, not the museum building",
     },
+    imageIsRepresentative: true,
     credit: "G.N. · CC BY-SA 3.0",
     creditUrl: "https://commons.wikimedia.org/wiki/File:Lagodekhi_(G.N._2009).jpg",
     distanceKm: null,
@@ -724,11 +925,13 @@ export const places: Place[] = [
     category: "history",
     image: "/vardisubani-virgin-mary.jpg",
     imageAlt: {
-      ka: "ვარდისუბნის ღვთისმშობლის ეკლესია და სამრეკლო",
-      en: "Vardisubani Church of the Virgin Mary and its bell tower",
+      ka: "გერმანული ეკლესია ვარდისუბანში — საილუსტრაციო ფოტო, ღვთისმშობლის ეკლესიას არ ასახავს",
+      en: "German church in Vardisubani — representative photo, not the Church of the Virgin Mary",
     },
-    credit: "Kakhi Kuloshvili · CC BY-SA 4.0 · WebP",
-    creditUrl: "https://commons.wikimedia.org/wiki/File:Church_of_the_Assumption_of_the_Virgin_(1).jpg",
+    imageIsRepresentative: true,
+    credit: "Kakhi Kuloshvili · CC BY-SA 4.0",
+    creditUrl:
+      "https://commons.wikimedia.org/wiki/File:Church_of_the_Assumption_of_the_Virgin_(1).jpg",
     distanceKm: null,
     visitHours: null,
     difficulty: null,
@@ -1152,13 +1355,14 @@ export const places: Place[] = [
       en: "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 37.",
     },
     category: "history",
-    image: kazanPhoto.url,
+    image: "/kazan-church.jpg",
     imageAlt: {
       ka: "ყაზანის ღვთისმშობლის ხატის ეკლესია ლაგოდეხში",
       en: "Church of the Kazan Icon of the Virgin Mary in Lagodekhi",
     },
-    credit: "Yasuhiro Kojima · CC BY-SA 4.0 · WebP",
-    creditUrl: "https://commons.wikimedia.org/wiki/File:Kazan_Mother_of_God_Church_in_Lagodekhi_1.jpg",
+    credit: "Yasuhiro Kojima · CC BY-SA 4.0",
+    creditUrl:
+      "https://commons.wikimedia.org/wiki/File:Kazan_Mother_of_God_Church_in_Lagodekhi_1.jpg",
     distanceKm: null,
     visitHours: null,
     difficulty: null,
@@ -2504,6 +2708,21 @@ export const places: Place[] = [
     ],
   },
 ];
+
+for (const place of places) {
+  const representativeKey = representativeImagesByPlace[place.slug];
+  if (!representativeKey) continue;
+
+  const photo = representativeImageDetails[representativeKey];
+  place.image = photo.image;
+  place.imageAlt = {
+    ka: `${photo.scene.ka} — საილუსტრაციო ფოტო; ამ ძეგლს არ ასახავს`,
+    en: `${photo.scene.en} — representative photo, not of this site`,
+  };
+  place.imageIsRepresentative = true;
+  place.credit = photo.credit;
+  place.creditUrl = photo.creditUrl;
+}
 
 export const heritageSource = "https://dspace.nplg.gov.ge/handle/1234/361856";
 

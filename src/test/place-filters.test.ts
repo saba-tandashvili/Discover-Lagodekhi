@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { filterPlaces } from "@/lib/content";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { filterPlaces, places } from "@/lib/content";
 
 describe("municipality place filters", () => {
   it("includes both Leliani monuments when filtering by village", () => {
@@ -30,5 +32,19 @@ describe("municipality place filters", () => {
     expect(filterPlaces({ duration: "multi" }).map((place) => place.slug)).toEqual([
       "black-rock-lake",
     ]);
+  });
+
+  it("provides a local, credited image for every place", () => {
+    for (const place of places) {
+      expect(place.image).not.toMatch(/^\/__l5e\//);
+      expect(place.image).toBeTruthy();
+      expect(existsSync(resolve(process.cwd(), "public", place.image.slice(1)))).toBe(true);
+      expect(place.credit).toBeTruthy();
+      expect(place.creditUrl).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("uses a different image for each place", () => {
+    expect(new Set(places.map((place) => place.image)).size).toBe(places.length);
   });
 });

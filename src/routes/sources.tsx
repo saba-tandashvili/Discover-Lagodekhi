@@ -102,6 +102,13 @@ export const Route = createFileRoute("/sources")({
 
 function SourcesPage() {
   const { language, local } = useLanguage();
+  const photoCredits = [
+    ...new Map(
+      places
+        .filter((place) => place.image && place.creditUrl && place.credit)
+        .map((place) => [place.creditUrl, place]),
+    ).values(),
+  ];
   return (
     <div className="mx-auto max-w-[1100px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -168,20 +175,20 @@ function SourcesPage() {
           </h2>
         </div>
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
-          {places
-            .filter((place) => place.image && place.creditUrl && place.credit)
-            .map((place) => (
-              <a
-                key={place.slug}
-                href={place.creditUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-2xl border border-border bg-card p-5 transition-colors hover:bg-secondary"
-              >
-                <p className="text-sm font-semibold text-primary">{local(place.name)}</p>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">{place.credit}</p>
-              </a>
-            ))}
+          {photoCredits.map((place) => (
+            <a
+              key={place.slug}
+              href={place.creditUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-2xl border border-border bg-card p-5 transition-colors hover:bg-secondary"
+            >
+              <p className="text-sm font-semibold text-primary">
+                {place.imageIsRepresentative ? local(place.imageAlt) : local(place.name)}
+              </p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">{place.credit}</p>
+            </a>
+          ))}
           <a
             href="https://dspace.nplg.gov.ge/handle/1234/244692"
             target="_blank"
@@ -200,8 +207,8 @@ function SourcesPage() {
         </div>
         <p className="mt-5 text-xs leading-6 text-muted-foreground">
           {language === "ka"
-            ? "Wikimedia Commons-ის ფოტოები გამოყენებულია თითოეულ ჩანაწერში მითითებული Creative Commons ლიცენზიით. ფოტოები ზომისა და ფორმატის ოპტიმიზაციისთვისაა დამუშავებული; შინაარსობრივი ცვლილება არ ჩატარებულა."
-            : "Wikimedia Commons photographs are used under the Creative Commons licence stated on each file page. Images were resized and optimised for format; no substantive edits were made."}
+            ? "ფოტოები გამოყენებულია წყაროს გვერდზე მითითებული პირობებით; ავტორის, ლიცენზიისა და წყაროს ბმულები თითოეულ ჩანაწერთანაა მოცემული. ფოტოები ზომისა და ფორმატის ოპტიმიზაციისთვისაა დამუშავებული; შინაარსობრივი ცვლილება არ ჩატარებულა."
+            : "Photos are used under the terms on their source pages; each credit lists the creator, licence and source link. Images were resized and optimised for format; no substantive edits were made."}
         </p>
       </section>
 

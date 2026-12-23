@@ -128,6 +128,10 @@ function PlaceDetailsPage() {
                 />
               </div>
               <figcaption className="mt-3 text-right text-[10px] text-muted-foreground">
+                {place.imageIsRepresentative &&
+                  (language === "ka"
+                    ? "საილუსტრაციო ფოტო — ამ ძეგლს არ ასახავს · "
+                    : "Representative photo — not this site · ")}
                 {t("photo")}:{" "}
                 <a
                   href={place.creditUrl}
