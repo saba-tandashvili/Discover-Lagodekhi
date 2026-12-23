@@ -1,3 +1,6 @@
+import vardisubaniPhoto from "@/assets/images/vardisubani-virgin-mary.asset.json";
+import kazanPhoto from "@/assets/images/kazan-church.asset.json";
+
 export type Language = "ka" | "en";
 export type Localized = Record<Language, string>;
 export type PlaceCategory = "nature" | "history" | "culture";
@@ -720,13 +723,13 @@ export const places: Place[] = [
       en: "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 26.",
     },
     category: "history",
-    image: "",
+    image: vardisubaniPhoto.url,
     imageAlt: {
-      ka: "",
-      en: "",
+      ka: "ვარდისუბნის ღვთისმშობლის ეკლესია და სამრეკლო",
+      en: "Vardisubani Church of the Virgin Mary and its bell tower",
     },
-    credit: "",
-    creditUrl: "",
+    credit: "Kakhi Kuloshvili · CC BY-SA 4.0 · WebP",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Church_of_the_Assumption_of_the_Virgin_(1).jpg",
     distanceKm: null,
     visitHours: null,
     difficulty: null,
@@ -1150,13 +1153,13 @@ export const places: Place[] = [
       en: "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 37.",
     },
     category: "history",
-    image: "",
+    image: kazanPhoto.url,
     imageAlt: {
-      ka: "",
-      en: "",
+      ka: "ყაზანის ღვთისმშობლის ხატის ეკლესია ლაგოდეხში",
+      en: "Church of the Kazan Icon of the Virgin Mary in Lagodekhi",
     },
-    credit: "",
-    creditUrl: "",
+    credit: "Yasuhiro Kojima · CC BY-SA 4.0 · WebP",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Kazan_Mother_of_God_Church_in_Lagodekhi_1.jpg",
     distanceKm: null,
     visitHours: null,
     difficulty: null,
