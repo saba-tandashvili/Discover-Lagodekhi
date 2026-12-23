@@ -1,4 +1,3 @@
-import vardisubaniPhoto from "@/assets/images/vardisubani-virgin-mary.asset.json";
 import kazanPhoto from "@/assets/images/kazan-church.asset.json";
 
 export type Language = "ka" | "en";
@@ -35,13 +34,13 @@ export interface Place {
 }
 
 const images = {
-  ninoskhevi: "/__l5e/assets-v1/3056a4d6-451b-4f2f-8fc3-c8e277fb4377/ninoskhevi-waterfall.webp",
-  rocho: "/__l5e/assets-v1/4560644f-2f37-4292-b8a8-57777ecbde2b/rocho-waterfall.webp",
+  ninoskhevi: "/ninoskhevi-waterfall.jpg",
+  rocho: "/rocho-waterfall.jpg",
   machi: "/__l5e/assets-v1/a8bd7de9-3957-4f8f-accf-941c2ebbf9df/machi-fortress.webp",
   blackRock: "/__l5e/assets-v1/c177f9f3-193a-4bba-84f1-b88d56483ace/black-rock-lake.webp",
   valley: "/__l5e/assets-v1/8d4711a5-8397-4b33-9aed-da9122456d68/lagodekhi-valley.webp",
-  forest: "/__l5e/assets-v1/0c739611-1070-4d02-b424-a8f03abf2073/lagodekhi-forest.webp",
-  protected: "/__l5e/assets-v1/62b13a2d-d46d-41ee-a040-27a12025ce33/protected-forest.webp",
+  forest: "/lagodekhi-forest.jpg",
+  protected: "/lagodekhi-forest.jpg",
 } as const;
 
 export const archiveImage =
@@ -723,7 +722,7 @@ export const places: Place[] = [
       en: "Source: Ketevan Digmelashvili and David Kvavadze, Historical Heritage of Lagodekhi Municipality, 2021, p. 26.",
     },
     category: "history",
-    image: vardisubaniPhoto.url,
+    image: "/vardisubani-virgin-mary.jpg",
     imageAlt: {
       ka: "ვარდისუბნის ღვთისმშობლის ეკლესია და სამრეკლო",
       en: "Vardisubani Church of the Virgin Mary and its bell tower",
